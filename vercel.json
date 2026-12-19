@@ -1,1 +1,4 @@
-{ "rewrites": [{ "source": "/(travel|games)", "destination": "/index.html" }] }
+{
+  "redirects": [{ "source": "/Tarbiya_Jamil_Technical_PM_CV.pdf", "destination": "/Tarbiya_Jamil_CV.pdf", "permanent": false }],
+  "rewrites": [{ "source": "/(travel|games)", "destination": "/index.html" }]
+}

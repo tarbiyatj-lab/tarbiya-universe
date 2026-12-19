@@ -7,7 +7,7 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/tarbiyajamil',
   github: 'https://github.com/tarbiyatj-lab',
   email: 'mailto:tarbiya.jamil@hec.edu',
-  cv: '/Tarbiya_Jamil_Technical_PM_CV.pdf',
+  cv: '/Tarbiya_Jamil_CV.pdf',
   cvRequest: 'mailto:tarbiya.jamil@hec.edu?subject=Could%20you%20send%20me%20your%20CV%3F',
 }
 

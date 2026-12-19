@@ -261,7 +261,7 @@ export default function App() {
         <div className="flex items-center gap-2 md:gap-3">
       <div className="flex items-center gap-2 max-[1139px]:absolute max-[1139px]:right-3 max-[1139px]:top-[114px] md:max-[1139px]:right-4 md:max-[1139px]:top-[84px]">
       <nav aria-label="CV and LinkedIn" className="ink pointer-events-auto flex overflow-hidden rounded-full text-[14px] font-bold shadow-[0_4px_0_#26143f] md:text-[16px]">
-        <a href={LINKS.cv} download="Tarbiya_Jamil_CV.pdf" className="flex items-center gap-1.5 bg-paper px-3 py-1 transition-colors hover:bg-mango">
+        <a href={LINKS.cv} download className="flex items-center gap-1.5 bg-paper px-3 py-1 transition-colors hover:bg-mango">
           <svg aria-hidden="true" viewBox="0 0 20 20" className="size-[15px]"><path d="M10 2v11M5 8l5 5 5-5M3 17h14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span className="md:hidden">CV</span><span className="max-md:hidden">Download CV</span>
         </a>

@@ -83,7 +83,7 @@ export default function Sahaay({ compact, onWin }) {
         <div aria-hidden="true" className="absolute inset-x-0 top-1/2 -bottom-3 rounded-[16px] border-4 border-ink" style={{ background: 'repeating-linear-gradient(90deg, #C98448 0 56px, #26143F 56px 60px)' }} />
         <div className={`relative gap-3 ${compact ? 'grid grid-cols-2 px-3 pb-3' : 'flex justify-center pb-5'}`}>
           {__CV_READY__
-            ? <a href={LINKS.cv} download="Tarbiya_Jamil_CV.pdf" draggable="false" className={`chunky glow bg-mango text-[19px] ${compact ? 'col-span-2' : 'px-6'}`}>Download CV<Icon name="down" /></a>
+            ? <a href={LINKS.cv} download draggable="false" className={`chunky glow bg-mango text-[19px] ${compact ? 'col-span-2' : 'px-6'}`}>Download CV<Icon name="down" /></a>
             : <LinkBtn href={LINKS.cvRequest} className={`glow text-[19px] ${compact ? 'col-span-2' : 'px-6'}`}>Request CV</LinkBtn>}
           <LinkBtn href={LINKS.linkedin} tone="sky" className="px-6 text-[19px]">LinkedIn</LinkBtn>
           <LinkBtn href={LINKS.github} tone="paper" className="px-6 text-[19px]">GitHub</LinkBtn>
