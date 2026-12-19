@@ -40,7 +40,7 @@ export function Summary({ onClose }) {
               ))}
             </ol>
           </div>
-          <p className="mt-6 text-[17px] font-semibold">Also: President of the HEC Product Management Club, published poet, and {FRONT.place.toLowerCase().replace('bangkok', 'Bangkok')}.</p>
+          <p className="mt-6 text-[17px] font-semibold">Also: President of the HEC Product Management Club. {FRONT.place}.</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Cv />
             <LinkBtn href={LINKS.email} tone="coral" className="text-[18px]">Email me</LinkBtn>
