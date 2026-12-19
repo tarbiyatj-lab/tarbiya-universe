@@ -116,7 +116,7 @@ export default function SplitLane({ compact, onWin }) {
           <div aria-live="polite" className="min-h-[104px] text-center">
             {split ? (
               <motion.div initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 11 }}>
-                <p className="font-fat text-[38px] leading-none">-25% latency</p><p className="font-fat mt-1 text-[38px] leading-none">+8% CSAT</p>
+                <p className="font-fat text-[38px] leading-none">-25% wait</p><p className="font-fat mt-1 text-[38px] leading-none">+8% CSAT</p>
               </motion.div>
             ) : <p className="pt-2 text-[19px] font-semibold leading-snug">{melt ? 'There it is. Branch staff and KATE, the AI, fighting over one table. Give each their own lane.' : 'Everyone blamed the AI. Open it up and look.'}</p>}
           </div>
@@ -183,7 +183,7 @@ function Flood({ compact, onDone }) {
       <div className="flex-1">
         <div className="flex flex-wrap gap-2">{BANDS.map((x, i) => <Btn key={x.name} tone="paper" aria-pressed={i === b} onClick={() => { setB(i); if (i) onDone() }} className="!px-3 text-[17px]">{x.name}</Btn>)}</div>
         <p className="font-fat mt-4 text-[28px] leading-none">{band.price}</p><p className="text-[19px] font-semibold">{band.say}</p>
-        <p className="mt-3 text-[18px] font-semibold leading-snug">At KBC I matched policy tables with flood maps and co-designed a three-band elevation model with the underwriters. Claims losses fell.</p>
+        <p className="mt-3 text-[18px] font-semibold leading-snug">At KBC I matched policy tables with flood maps and co-designed a three-band elevation model with the underwriters. Losses on high-risk claims fell 12%.</p>
       </div>
     </div>
   )
@@ -195,7 +195,7 @@ function Gdpr({ onDone }) {
   const all = found.length === ghosts.length
   return (
     <div>
-      <p className="text-[20px] font-semibold leading-snug" aria-live="polite">{all ? 'All gone. At KBC that clean-up was automated, and it kept €450K+ of GDPR exposure off the books.' : `Some of these files should have been deleted years ago. Click the ghosts. ${ghosts.length - found.length} to go.`}</p>
+      <p className="text-[20px] font-semibold leading-snug" aria-live="polite">{all ? 'All gone. At KBC that clean-up was automated, and it kept €450K+ of regulatory exposure off the books.' : `Some of these files should have been deleted years ago. Click the ghosts. ${ghosts.length - found.length} to go.`}</p>
       <div className="mt-3 flex flex-wrap gap-2.5">
         {Array.from({ length: 20 }, (_, i) => {
           const ghost = ghosts.includes(i)

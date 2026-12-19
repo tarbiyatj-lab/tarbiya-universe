@@ -113,7 +113,7 @@ export default function PayRail({ compact, onWin }) {
       <div className={`mt-6 flex gap-5 ${compact ? 'flex-col' : 'items-center'}`}>
         <svg viewBox="0 0 90 96" className="h-[92px] shrink-0 self-center" stroke="#26143F" strokeWidth="6" strokeLinejoin="round" aria-hidden="true"><path d="M20 10H70V36C70 56 58 64 45 64S20 56 20 36Z" fill="#FFB81F" /><path d="M20 18H6C6 36 12 42 22 44M70 18H84C84 36 78 42 68 44" fill="none" /><path d="M45 64V78M26 88H64" strokeLinecap="round" strokeWidth="9" /><text x="45" y="48" textAnchor="middle" stroke="none" fill="#26143F" fontFamily="Bagel Fat One" fontSize="32">1</text></svg>
         <p className={`font-semibold leading-snug ${compact ? 'text-[18px]' : 'text-[20px]'}`}>
-          What really happened: at Worldline I built an LLM tool that scored 19 payment partners across 5 European markets. 4 of them held 70% of the value, and that supported a renegotiation 20% below the first ask. Also 1st place at the Worldline x HEC MBA Hackathon, on recurring payments, a €67B market.
+          What really happened: at Worldline I built an LLM tool that scored 19 payment partners across 5 European regions. 4 of them held 70% of the value, and that supported a renegotiation 20% below the first ask. Also 1st place at the Worldline x HEC MBA Hackathon, for a recurring payments growth strategy.
         </p>
       </div>
     </div>

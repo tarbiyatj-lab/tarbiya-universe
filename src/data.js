@@ -75,7 +75,7 @@ export const SUMMARY = {
   line: '10+ years as an engineer, mostly in banking and payments, then an HEC Paris MBA, now moving into product.',
   roles: [
     ['Worldline', 'MBA Intern, Product & GTM Strategy', '2026'],
-    ['KBC', 'Senior Software Engineer', '2022 to 2025'],
+    ['KBC', 'Senior Software Engineer & Project Lead', '2022 to 2025'],
     ['DXC Technology', 'Technical Lead', '2021 to 2022'],
     ['Mindtree, for American Express', 'Module Lead', '2019 to 2021'],
     ['Wipro', 'Senior Project Engineer', '2014 to 2019'],
@@ -83,7 +83,7 @@ export const SUMMARY = {
   wins: [
     ['25% faster', 'answers from KBC’s AI assistant, CSAT up 8%'],
     ['20% below', 'the first ask, in a Worldline partner renegotiation I backed with data'],
-    ['62% adoption', 'of mosAIc, my AI news feed, across my HEC cohort'],
+    ['62% adoption', 'of mosAIc, my AI news feed, across my HEC MBA cohort'],
     ['31% less', 'tracked food spoilage, after we mapped expiry dates at DXC'],
     ['1st place', 'at the Worldline x HEC MBA Hackathon'],
   ],
@@ -100,14 +100,14 @@ export const WHY = {
     ['Problem', 'You can read about products all day and still not know how one works.'],
     ['Options', 'Another feed to skim, or one product a day done properly.'],
     ['My call', 'One a day, then a 60-second recall drill, because reading isn’t the same as knowing.'],
-    ['Result', 'Live on Vercel. It follows mosAIc, my AI news feed, which 62% of my HEC cohort adopted.'] ] },
+    ['Result', 'Live on Vercel. It follows mosAIc, my AI news feed, which 62% of my HEC MBA cohort adopted.'] ] },
   gatekeeper: { proof: '2 reviews a day', sub: '15 to 20 minutes each, and I approve everything', rows: [
     ['Problem', 'AI agents forget rules, and they sound just as sure when they’re wrong.'],
     ['Options', 'Write longer prompts, or stop trusting prompts.'],
     ['My call', 'Move the rules into code. Six scripts check the work, and the auditor can’t edit what it audits.'],
     ['Result', '85 old scripts became 8 tools, and daily quotas were dropped for quality.'] ] },
   payrail: { proof: '20% below first ask', sub: 'the renegotiation my scoring supported', rows: [
-    ['Problem', 'Nineteen possible payment partners, five European markets, limited engineering time.'],
+    ['Problem', 'Nineteen payment partners, five European regions, limited engineering time.'],
     ['Options', 'Judge them one by one in meetings, or score them all the same way.'],
     ['My call', 'Build an LLM scoring tool that compares merchant volume, technical effort and fees.'],
     ['Result', '70% of the commercial value sat with 4 partners. That gave leadership the data to negotiate.'] ] },
@@ -149,9 +149,9 @@ export const PROMPTS = [
 // Matched top to bottom. `go` is the island to fly to once the line is finished.
 export const ANSWERS = [
   { id: 'mosaic', match: /\bmosaic|\bnews|\badopt/,
-    text: "mosAIc is my AI news feed, and 62% of my HEC cohort adopted it. People don't adopt things to be polite, so that number makes me happy." },
+    text: "mosAIc is my AI news feed, and 62% of my HEC MBA cohort adopted it. People don't adopt things to be polite, so that number makes me happy." },
   { id: 'hackathon', go: 'payrail', match: /\bhackathon|\bwin\b|\bwon\b|\baward|\bprize/,
-    text: "First place at the Worldline x HEC MBA Hackathon, for a recurring payments strategy in a €67B market. The payments island has the rest of that story." },
+    text: "First place at the Worldline x HEC MBA Hackathon, for a recurring payments growth strategy across European eCommerce. The payments island has the rest of that story." },
   { id: 'goals', start: true, match: /\bgoals?\b|\buse ai|\busing ai|\bused ai|\bvalue\b/,
     text: "Every project had a different job. Azaadi opens up investing, ProdDaily keeps me learning, Gatekeeper gives me my day back, PayRail makes a decision easier, and Split-Lane fixes what customers feel. Sahaay started with listening." },
   { id: 'games', match: /\bgames?\b|\bgaming|\bplay|\bfun\b|\bhobb|\bwrit|\bpoet|\boutside/,
