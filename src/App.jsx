@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { byId, findAnswer, ANSWERS, FRONT, GREETING, ISLANDS, LINKS, ROUTES } from './data.js'
+import { byId, findAnswer, ANSWERS, FRONT, GREETING, ISLANDS, LINKS, ROUTES, TOUR } from './data.js'
 import { prefersCalm, useCompact, useRunner } from './hooks.js'
 import { useCamera } from './useCamera.js'
 import Sea from './Sea.jsx'
 import Island, { Palm, Rock } from './Island.jsx'
-import Dock, { MiniMap, ZoomPad } from './Dock.jsx'
+import Dock, { MiniMap, TourNav, ZoomPad } from './Dock.jsx'
 import Hub from './Hub.jsx'
-import { Reward, Summary } from './Extras.jsx'
+import { Goals, Reward, Summary } from './Extras.jsx'
 import Tarbiya from './Tarbiya.jsx'
 import Azaadi from './islands/Azaadi.jsx'
 import ProdDaily from './islands/ProdDaily.jsx'
@@ -107,7 +107,8 @@ export default function App() {
   const [line, setLine] = useState({ ...GREETING, turn: 0 })
   const [talking, setTalking] = useState(true)
   const [won, setWon] = useState(() => new Set())
-  const [sheet, setSheet] = useState(null) // 'summary' | 'reward'
+  const [sheet, setSheet] = useState(null) // 'summary' | 'reward' | 'goals'
+  const [stop, setStop] = useState('hub') // where Next and Previous count from
   const rewarded = useRef(false)
   const journey = useRunner()
   const lastGo = useRef('hub')
@@ -115,14 +116,14 @@ export default function App() {
   const viewFor = useCallback((id) => {
     const b = boxes.current[id]
     const { vw, vh } = cam
-    const top = compact ? 152 : 78
-    const bottom = compact ? 96 : 112
+    const top = compact ? 152 : cam.vw < 1140 ? 128 : 78
+    const bottom = compact ? 150 : cam.vw < 1260 ? 178 : 112
     const side = compact ? 8 : 40
     const fitW = (vw - side * 2) / (b.w + (compact ? 22 : 170))
     const fitH = (vh - top - bottom) / (b.h + 56)
     let z = Math.min(fitW, fitH, 1.25)
     let y = b.y + (bottom - top) / 2 / z
-    if (z < 0.6 || compact) {
+    if (z < 0.57 || compact) {
       // Too tall to show whole and stay readable: fit the width, start at the top, let people pan down.
       z = Math.min(fitW, 1.25)
       if (b.h * z > vh - top - bottom) y = b.y - b.h / 2 + (vh / 2 - top - 10) / z
@@ -133,6 +134,7 @@ export default function App() {
 
   const go = useCallback((id, duration) => {
     lastGo.current = id
+    setStop(id)
     setVisited((v) => (v.has(id) ? v : new Set(v).add(id)))
     setSpotlight(id)
     setPocket(true)
@@ -141,8 +143,8 @@ export default function App() {
 
   const overview = useCallback(() => {
     lastGo.current = null
-    const r = compact ? { w: 1780, h: 3700 } : { w: 4400, h: 3400 }
-    cam.fly(0, 0, Math.min(cam.vw / r.w, (cam.vh - 170) / r.h))
+    const r = compact ? { w: 1780, h: 4450 } : { w: 4400, h: 3400 }
+    cam.fly(0, compact ? -200 : 0, Math.min(cam.vw / r.w, (cam.vh - 170) / r.h))
   }, [cam, compact])
 
   // Opening shot: the whole map through the clouds, then down to Tarbiya.
@@ -176,6 +178,7 @@ export default function App() {
   }), [cam])
 
   useEffect(() => { if (here) setVisited((v) => (v.has(here) ? v : new Set(v).add(here))) }, [here])
+  useEffect(() => { if (here && !lastGo.current) setStop(here) }, [here])
   useEffect(() => { if (!spotlight) return; const t = setTimeout(() => setSpotlight(null), 3200); return () => clearTimeout(t) }, [spotlight])
   useEffect(() => { if (!here || here === 'hub') return; setPocket(true); const t = setTimeout(() => setPocket(false), compact ? 4200 : 7000); return () => clearTimeout(t) }, [here, compact])
 
@@ -198,6 +201,8 @@ export default function App() {
       const acts = {
         ArrowLeft: () => cam.panBy(step, 0), ArrowRight: () => cam.panBy(-step, 0), ArrowUp: () => cam.panBy(0, step), ArrowDown: () => cam.panBy(0, -step),
         '+': () => cam.zoomStep(1.3), '=': () => cam.zoomStep(1.3), '-': () => cam.zoomStep(1 / 1.3), m: overview,
+        n: () => { const next = TOUR[TOUR.indexOf(stop) + 1]; if (next) teleport(next) },
+        p: () => { const i = TOUR.indexOf(stop); if (i >= 0) teleport(TOUR[i - 1] || 'hub') },
       }
       const n = Number(e.key)
       if (e.key !== ' ' && n >= 0 && n < ISLANDS.length) { journey(async () => {}); go(ISLANDS[n].id) }
@@ -205,7 +210,7 @@ export default function App() {
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
-  }, [cam, go, overview, journey])
+  }, [cam, go, overview, journey, stop]) // eslint-disable-line
 
   // Tabbing into an island brings the camera along.
   const follow = (e) => {
@@ -223,7 +228,7 @@ export default function App() {
   }, [left.length])
   useEffect(() => { if (here && !overviewed) history.replaceState(null, '', here === 'hub' ? location.pathname : `#${here}`) }, [here, overviewed])
   const teleport = (id) => { journey(async () => {}); go(id) }
-  const contact = () => teleport('sahaay')
+  const contact = () => setSheet('summary')
 
   return (
     <>
@@ -238,7 +243,7 @@ export default function App() {
             return (
               <Island key={data.id} data={data} compact={compact} awake={awake} spotlight={spotlight === data.id && data.id !== 'hub'} boxes={boxes} decor={DECOR[data.id]} sign={overviewed} onVisit={() => teleport(data.id)}>
                 {data.id === 'hub'
-                  ? <Hub compact={compact} line={line} talking={talking} onDone={lineDone} onAsk={ask} onGo={teleport} />
+                  ? <Hub compact={compact} line={line} talking={talking} onDone={lineDone} onAsk={ask} onGo={teleport} onGoals={() => setSheet('goals')} />
                   : <Play compact={compact} active={here === data.id} visited={visited.has(data.id)} onGo={teleport} onWin={() => win(data.id)} />}
               </Island>
             )
@@ -254,13 +259,7 @@ export default function App() {
           <p className="text-[13px] font-bold leading-tight md:text-[15px]">Technical Product Manager <span className="max-md:block">& AI Product Builder</span></p>
         </button>
         <div className="flex items-center gap-2 md:gap-3">
-          <p className="ink hidden rounded-full bg-leaf px-4 py-1 text-[15px] font-bold min-[1240px]:block">{FRONT.place}</p>
-          <button type="button" onClick={() => setSheet('summary')} className="chunky pointer-events-auto bg-paper text-[16px] max-md:!px-2.5 md:text-[17px]"><span className="md:hidden">60 sec</span><span className="max-md:hidden">Short on time?</span></button>
-          <a href={LINKS.email} className="chunky pointer-events-auto bg-coral text-[16px] max-md:!px-2.5 md:text-[17px]"><span className="md:hidden">Email</span><span className="max-md:hidden">Email me</span></a>
-        </div>
-      </header>
-
-      <div className="pointer-events-none fixed right-3 top-[114px] z-10 flex items-center gap-2 md:right-4 md:top-[84px]">
+      <div className="flex items-center gap-2 max-[1139px]:absolute max-[1139px]:right-3 max-[1139px]:top-[114px] md:max-[1139px]:right-4 md:max-[1139px]:top-[84px]">
       <nav aria-label="CV and LinkedIn" className="ink pointer-events-auto flex overflow-hidden rounded-full text-[14px] font-bold shadow-[0_4px_0_#26143f] md:text-[16px]">
         <a href={LINKS.cv} download className="flex items-center gap-1.5 bg-paper px-3 py-1 transition-colors hover:bg-mango">
           <svg aria-hidden="true" viewBox="0 0 20 20" className="size-[15px]"><path d="M10 2v11M5 8l5 5 5-5M3 17h14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -273,17 +272,24 @@ export default function App() {
       </nav>
       <button type="button" onClick={() => (left.length ? teleport(left[0]) : setSheet('reward'))} aria-label={left.length ? `${FRONT.questName}, ${4 - left.length} of 4 done. Go to ${byId[left[0]].name}` : 'See your reward'}
         className="ink pointer-events-auto flex items-center gap-2 rounded-full bg-mango px-3 py-1 text-[14px] font-bold shadow-[0_4px_0_#26143f] transition-transform hover:scale-105 active:translate-y-1 md:text-[16px]">
-        <span className="max-md:hidden">{left.length ? FRONT.questName : 'See your reward'}</span>
+        <span className="max-md:hidden">{left.length ? <><span className="min-[1140px]:max-[1399px]:hidden">{FRONT.questName}</span><span className="hidden min-[1140px]:max-[1399px]:inline">Quest</span></> : 'Reward'}</span>
         <span className="flex gap-1">{FRONT.quest.map((id) => <motion.span key={id} animate={won.has(id) ? { scale: [1, 1.8, 1], rotate: [0, 200, 360] } : {}} className={`size-[16px] rounded-full border-[3px] border-ink ${won.has(id) ? 'bg-leaf' : 'bg-paper'}`} />)}</span>
       </button>
       </div>
+          <p className="ink hidden rounded-full bg-leaf px-4 py-1 text-[15px] font-bold min-[1640px]:block">{FRONT.place}</p>
+          <button type="button" onClick={() => setSheet('summary')} className="chunky pointer-events-auto bg-paper text-[16px] max-md:!px-2.5 md:text-[17px]"><span className="md:hidden">60 sec</span><span className="max-md:hidden">Short on time?</span></button>
+          <a href={LINKS.email} className="chunky pointer-events-auto bg-coral text-[16px] max-md:!px-2.5 md:text-[17px]"><span className="md:hidden">Email</span><span className="max-md:hidden">Email me</span></a>
+        </div>
+      </header>
+
       {sheet === 'summary' && <Summary onClose={() => setSheet(null)} />}
+      {sheet === 'goals' && <Goals onClose={() => setSheet(null)} onGo={teleport} />}
       {sheet === 'reward' && <Reward onClose={() => setSheet(null)} />}
 
       <AnimatePresence>
         {here && here !== 'hub' && (
           <motion.div key="pocket" initial={{ y: 160 }} animate={{ y: 0 }} exit={{ y: 200 }} transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-            className="pointer-events-none fixed left-2 z-10 flex items-end gap-2 md:flex-col-reverse md:items-start max-md:bottom-[82px] md:bottom-4 md:left-4">
+            className="pointer-events-none fixed left-2 z-10 flex flex-col-reverse items-start gap-2 max-md:bottom-[82px] md:bottom-4 md:left-4">
             <motion.button type="button" whileHover={{ rotate: -6, scale: 1.06 }} whileTap={{ scale: 0.92 }} onClick={() => teleport('hub')} aria-label="Go back and ask Tarbiya something"
               className="ink pointer-events-auto size-[64px] shrink-0 overflow-hidden rounded-full bg-mango md:size-[96px]">
               <Tarbiya headOnly talking={pocket} className="h-full w-full" />
@@ -291,7 +297,7 @@ export default function App() {
             <AnimatePresence mode="wait">
               {pocket && (
                 <motion.p key={here} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }} style={{ originX: 0, originY: 1 }}
-                  className="ink mb-6 max-w-[230px] rounded-[20px] rounded-bl-none bg-paper px-3 py-2 text-[15px] font-semibold leading-snug md:mb-1 md:ml-6 md:max-w-[180px]">
+                  className="ink mb-1 ml-4 max-w-[230px] rounded-[20px] rounded-bl-none bg-paper px-3 py-2 text-[15px] font-semibold leading-snug md:ml-6 md:max-w-[180px]">
                   {byId[here].hello}
                 </motion.p>
               )}
@@ -301,6 +307,7 @@ export default function App() {
       </AnimatePresence>
 
       <Dock here={here} visited={visited} spotlight={spotlight} onGo={teleport} />
+      {!overviewed && <TourNav at={stop} onGo={teleport} onGoals={() => setSheet('goals')} onFinish={() => setSheet('summary')} />}
       <ZoomPad cam={cam} onOverview={() => { journey(async () => {}); overview() }} />
       {!compact && <MiniMap cam={cam} boxes={boxes} here={here} onGrab={() => { journey(async () => {}); lastGo.current = null }} />}
       <span className="sr-only"><button type="button" onClick={contact}>Skip to contact details</button></span>

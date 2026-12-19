@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ISLANDS } from './data.js'
+import { byId, GOALS, ISLANDS, TOUR } from './data.js'
 import Tarbiya from './Tarbiya.jsx'
 
 const S = { fill: 'none', stroke: '#26143F', strokeWidth: 3.4, strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -27,6 +27,30 @@ export default function Dock({ here, visited, spotlight, onGo }) {
           {visited.has(i.id) && <span title="Visited" className="absolute -right-0.5 -top-1 grid size-[17px] place-items-center rounded-full border-[2.5px] border-ink bg-leaf"><svg viewBox="0 0 10 10" className="size-2"><path d="M1.500 5.500 4 8l4.500-6" fill="none" stroke="#26143F" strokeWidth="2" /></svg></span>}
         </motion.button>
       ))}
+    </nav>
+  )
+}
+
+// Walk the projects in order without going back to the map.
+export function TourNav({ at, onGo, onGoals, onFinish }) {
+  const i = TOUR.indexOf(at) // -1 at the hub
+  const prev = i < 0 ? null : i === 0 ? 'hub' : TOUR[i - 1]
+  const next = TOUR[i + 1]
+  const b = 'ink pointer-events-auto flex min-h-[48px] items-center gap-2 rounded-[18px] px-2.5 text-left shadow-[0_5px_0_#26143f] transition-transform hover:-translate-y-0.5 active:translate-y-1 md:px-3.5'
+  const arrow = (d) => <svg viewBox="0 0 20 20" className="size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+  return (
+    <nav aria-label="Project tour" className={`pointer-events-none fixed inset-x-0 ${i < 0 ? 'max-[1259px]:hidden' : ''} bottom-[90px] z-10 flex justify-center gap-2 md:max-[1259px]:bottom-[122px] min-[1260px]:bottom-[30px] min-[1260px]:justify-between min-[1260px]:px-[calc(50%-426px)]`}>
+      {prev ? (
+        <button type="button" onClick={() => onGo(prev)} aria-label={`Previous: ${byId[prev].name}`} className={`${b} bg-paper min-[1260px]:w-[150px]`}>
+          {arrow('M12 4L6 10l6 6')}
+          <span className="hidden leading-tight min-[1260px]:block"><span className="block text-[14px] font-semibold">Previous</span><span className="block text-[17px] font-extrabold">{byId[prev].name}</span></span>
+        </button>
+      ) : <span />}
+      {i >= 0 && <button type="button" onClick={onGoals} aria-label={`Project ${i + 1} of ${TOUR.length}. See all goals`} className={`${b} bg-paper text-[16px] font-extrabold tabular-nums max-md:hidden min-[1260px]:hidden`}>{i + 1}/{TOUR.length}</button>}
+      <button type="button" onClick={() => (next ? onGo(next) : onFinish())} aria-label={next ? `Next: ${byId[next].name}, ${GOALS[next].goal}` : 'Finish: about me'} className={`${b} justify-between bg-mango min-[1260px]:w-[150px]`}>
+        <span className="leading-tight"><span className="block text-[14px] font-semibold">{next ? (i < 0 ? 'Start here' : 'Next') : 'Finish'}</span><span className="block whitespace-nowrap text-[16px] font-extrabold md:text-[17px]">{next ? byId[next].name : 'About me'}</span></span>
+        {arrow('M8 4l6 6-6 6')}
+      </button>
     </nav>
   )
 }

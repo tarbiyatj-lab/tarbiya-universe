@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { byId, PROMPTS } from './data.js'
+import { byId, LINKS, PROMPTS, TOUR } from './data.js'
 import { useTyper } from './hooks.js'
-import { Btn } from './Island.jsx'
+import { Btn, LinkBtn } from './Island.jsx'
 import Tarbiya from './Tarbiya.jsx'
 
 const TONES = ['bg-sky', 'bg-leaf', 'bg-blush', 'bg-paper']
 
-export default function Hub({ compact, line, talking, onDone, onAsk, onGo }) {
+export default function Hub({ compact, line, talking, onDone, onAsk, onGo, onGoals }) {
   const [q, setQ] = useState('')
   const { shown, typing } = useTyper(line.text, line.turn, onDone)
   const send = (e) => {
@@ -28,6 +28,19 @@ export default function Hub({ compact, line, talking, onDone, onAsk, onGo }) {
           <p aria-hidden="true">{shown}{typing && <span className="ml-0.5 inline-block h-[1em] w-[4px] translate-y-[3px] animate-pulse bg-coral" />}</p>
           <p className="sr-only" role="status">{line.text}</p>
           <AnimatePresence>
+            {line.start && (
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 flex flex-wrap gap-3">
+                <Btn onClick={() => onGo(TOUR[0])}>Start with {byId[TOUR[0]].name}</Btn>
+                <Btn tone="paper" onClick={onGoals}>See all 6 goals</Btn>
+              </motion.div>
+            )}
+            {line.links && (
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 flex flex-wrap gap-3">
+                <LinkBtn href={LINKS.email} tone="coral">Email me</LinkBtn>
+                <LinkBtn href={LINKS.linkedin} tone="sky">LinkedIn</LinkBtn>
+                <LinkBtn href={LINKS.github} tone="paper">GitHub</LinkBtn>
+              </motion.div>
+            )}
             {line.go && (
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 flex flex-wrap gap-3">
                 <Btn onClick={() => onGo(line.go)}>Take me to {byId[line.go].name}</Btn>

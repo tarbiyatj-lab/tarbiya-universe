@@ -14,20 +14,32 @@ export const LINKS = {
 // wide = desktop map position, tall = phone map position (world units, hub is 0,0)
 export const ISLANDS = [
   { id: 'hub', name: 'Tarbiya', color: '#FFD45C', edge: '#E09A1B', wide: [0, 0], tall: [0, 0], seed: 3 },
-  { id: 'azaadi', name: 'Azaadi', color: '#FFA9BD', edge: '#DE6F8B', wide: [-1480, -560], tall: [-620, -640], seed: 11,
+  { id: 'azaadi', name: 'Azaadi', color: '#FFA9BD', edge: '#DE6F8B', wide: [-1480, -560], tall: [-620, -800], seed: 11,
     hello: 'Pick something scary and hit the mic. Azaadi does the translating.' },
-  { id: 'proddaily', name: 'ProdDaily', color: '#FFC53D', edge: '#D9901A', wide: [0, -1130], tall: [0, -1240], seed: 23,
+  { id: 'proddaily', name: 'ProdDaily', color: '#FFC53D', edge: '#D9901A', wide: [0, -1130], tall: [0, -1440], seed: 23,
     hello: "That screen is the real app, not a screenshot. Switch it on and drive." },
-  { id: 'gatekeeper', name: 'Gatekeeper', color: '#C3ABFA', edge: '#8A69D6', wide: [1480, -560], tall: [620, -640], seed: 31,
+  { id: 'gatekeeper', name: 'Gatekeeper', color: '#C3ABFA', edge: '#8A69D6', wide: [1480, -560], tall: [620, -650], seed: 31,
     hello: 'Meet Viv, Tara and Thea. Press the red button and watch them work.' },
-  { id: 'payrail', name: 'PayRail', color: '#A6DD5C', edge: '#6BA52C', wide: [1480, 590], tall: [620, 660], seed: 47,
+  { id: 'payrail', name: 'PayRail', color: '#A6DD5C', edge: '#6BA52C', wide: [1480, 590], tall: [620, 800], seed: 47,
     hello: 'Nineteen vendors walk into a spreadsheet. Drag the slider.' },
   { id: 'splitlane', name: 'Split-Lane', color: '#FF9A76', edge: '#D7623C', wide: [0, 1150], tall: [0, 1260], seed: 59,
     hello: 'Looks like an AI problem, right? Pop the hood.' },
-  { id: 'sahaay', name: 'Sahaay', color: '#93D2FF', edge: '#4E97CF', wide: [-1480, 590], tall: [-620, 660], seed: 71,
+  { id: 'sahaay', name: 'Sahaay', color: '#93D2FF', edge: '#4E97CF', wide: [-1480, 590], tall: [-620, 800], seed: 71,
     hello: 'Drag across the clinics to switch them on. My contact details are on the pier.' },
 ]
 export const byId = Object.fromEntries(ISLANDS.map((i) => [i.id, i]))
+// The guided route, strongest projects first. Next and Previous follow this order.
+export const TOUR = ['azaadi', 'proddaily', 'gatekeeper', 'payrail', 'splitlane', 'sahaay']
+
+// Every project had a different job to do. goal = short label, how = what AI did, worth = what it gave.
+export const GOALS = {
+  azaadi: { goal: 'Access to investing', how: 'AI helped me turn fintech know-how into a working voice app.', worth: 'Anyone can just ask.' },
+  proddaily: { goal: 'Learning', how: 'AI takes one product apart for me every day.', worth: 'I keep up, and my product prep gets done.' },
+  gatekeeper: { goal: 'Productivity', how: 'Three AI agents plan, draft and check my work.', worth: 'My day fits into two short reviews.' },
+  payrail: { goal: 'Better decisions', how: 'An LLM scores every payment partner the same way.', worth: 'We knew which 4 of 19 to call.' },
+  splitlane: { goal: 'Customer experience', how: 'A bank’s AI assistant was slow, so I found out why.', worth: 'Customers got answers 25% faster.' },
+  sahaay: { goal: 'Finding the need', how: 'No AI in this one. I talked to 40 people first.', worth: 'A business model built on real needs.' },
+}
 export const ROUTES = [
   ['hub', 'azaadi'], ['hub', 'proddaily'], ['hub', 'gatekeeper'], ['hub', 'payrail'], ['hub', 'splitlane'], ['hub', 'sahaay'],
   ['azaadi', 'proddaily'], ['proddaily', 'gatekeeper'], ['gatekeeper', 'payrail'], ['payrail', 'splitlane'], ['splitlane', 'sahaay'], ['sahaay', 'azaadi'],
@@ -40,24 +52,24 @@ const ALL = {
   home: {
     greeting: "Hi, I'm Tarbiya. Well, the cartoon one. I spent 10+ years engineering bank and payment software, and now I'm moving into product. Four things on this map are broken. Help me fix them?",
     place: 'Available now, open to relocating',
-    quest: ['splitlane', 'payrail', 'gatekeeper', 'azaadi'], questName: 'Fix 4 broken products', stamp: 'fixed',
+    quest: ['azaadi', 'gatekeeper', 'payrail', 'splitlane'], questName: 'Fix 4 broken products', stamp: 'fixed',
     done: 'Four products fixed. You have good hands.',
   },
   travel: {
-    greeting: "Hi, I'm Tarbiya, your cartoon guide. I spent 10+ years engineering payments and banking, and now I'm moving into product. Four stops today: partners, customer experience, AI ops and a voice app. Passport ready?",
+    greeting: "Hi, I'm Tarbiya, your cartoon guide. I spent 10+ years engineering payments and banking, and now I'm moving into product. Four stops today: a voice app, AI ops, partners and customer experience. Passport ready?",
     place: 'Available now, ready to move, Bangkok included',
-    quest: ['payrail', 'splitlane', 'gatekeeper', 'azaadi'], questName: 'Collect 4 passport stamps', stamp: 'stamped',
+    quest: ['azaadi', 'gatekeeper', 'payrail', 'splitlane'], questName: 'Collect 4 passport stamps', stamp: 'stamped',
     done: 'Passport full. Thanks for travelling with me.',
   },
   games: {
     greeting: "Hi, I'm Tarbiya. Player one is you. I spent 10+ years engineering bank software, and now I'm moving into product. There are four broken things on this map. Fix them all and something silly happens.",
     place: 'Available now, open to relocating',
-    quest: ['gatekeeper', 'splitlane', 'payrail', 'proddaily'], questName: 'Quest: fix 4 broken things', stamp: 'cleared',
+    quest: ['proddaily', 'gatekeeper', 'payrail', 'splitlane'], questName: 'Quest: fix 4 broken things', stamp: 'cleared',
     done: 'Quest cleared. No loot boxes, I promise.',
   },
 }
 export const FRONT = ALL[MODE]
-export const GREETING = { text: FRONT.greeting }
+export const GREETING = { text: FRONT.greeting, start: true }
 
 export const SUMMARY = {
   line: '10+ years as an engineer, mostly in banking and payments, then an HEC Paris MBA, now moving into product.',
@@ -137,6 +149,8 @@ export const ANSWERS = [
     text: "mosAIc is my AI news feed, and 62% of my HEC cohort adopted it. People don't adopt things to be polite, so that number makes me happy." },
   { id: 'hackathon', go: 'payrail', match: /\bhackathon|\bwin\b|\bwon\b|\baward|\bprize/,
     text: "First place at the Worldline x HEC MBA Hackathon, for a recurring payments strategy in a €67B market. The payments island has the rest of that story." },
+  { id: 'goals', start: true, match: /\bgoals?\b|\buse ai|\busing ai|\bused ai|\bvalue\b/,
+    text: "Every project had a different job. Azaadi opens up investing, ProdDaily keeps me learning, Gatekeeper gives me my day back, PayRail makes a decision easier, and Split-Lane fixes what customers feel. Sahaay started with listening." },
   { id: 'games', match: /\bgames?\b|\bgaming|\bplay|\bfun\b|\bhobb|\bwrit|\bpoet|\boutside/,
     text: "I built Health in Hand, a fitness app that worked like a game, and it won an award at university. I'm also a published poet and short story writer. You're standing inside what happens when you mix those with a payments engineer." },
   { id: 'travel', go: 'payrail', also: 'splitlane', match: /\btravel|\bhotel|\bagoda|\bbooking|\btrip/,
@@ -145,8 +159,8 @@ export const ANSWERS = [
     text: "At KBC, our AI assistant got slow at peak hours. Looked like an AI problem. Wasn't. Branch staff and the bot were fighting over the same database table. We gave each one its own lane: 25% faster answers, CSAT up 8%. Come pop the hood." },
   { id: 'vendors', go: 'payrail', match: /\bvendor|\b19|\bpayment|\bworldline|\bfintech|\bpos\b|\bfees?\b|\bpartner|\bnegotiat|\bprioriti|\bburn ?out/,
     text: "By not asking engineers to integrate 19 of anything. I built an LLM scoring engine first. 70% of the commercial value sat with 4 providers, which supported a renegotiation 20% below the first ask. The cheapest integration is the one you never start." },
-  { id: 'why', go: 'sahaay', match: /\bwhy (should|hire|you)|\bhire|\bengineer|\bstrength|\bdifferent|\bbackground|\bexperience|\bhec|\bmba|\btechnical/,
-    text: "Because I know what I'm asking for. I wrote production code for a decade before I started writing specs, so I can tell a two-day job from a two-month one. And sometimes I'll tell you the AI feature you want is really a database fix." },
+  { id: 'why', go: 'azaadi', also: 'splitlane', match: /\bwhy (should|hire|you)|\bhire|\bengineer|\bstrength|\bdifferent|\bbackground|\bexperience|\bhec|\bmba|\btechnical/,
+    text: "Because I know what I'm asking for. I wrote production code for a decade before I started writing specs, so I can tell a two-day job from a two-month one. And sometimes I'll tell you the AI feature you want is really a database fix. Start with Azaadi, which I built end to end." },
   { id: 'agents', go: 'gatekeeper', match: /\bagent|\bviv\b|\btara\b|\bthea\b|\broadmap|\bhallucinat|\brobot|\bguard ?rail|\bqa\b|\bsafe|\btrust|\binbox|\bcalendar|\bschedul|\bgatekeeper|\beval/,
     text: "Meet Viv, Tara and Thea. Viv plans, Tara handles the messages, Thea only gets to audit. Then six plain code checks stand between them and the send button. Try to sneak something past." },
   { id: 'proddaily', go: 'proddaily', match: /\bproddaily|\bprod daily|\bproduct sense|\bteardown|\blearn/,
@@ -157,11 +171,11 @@ export const ANSWERS = [
     text: "For Sahaay I talked to 40 doctors and patients first-hand, then built the business around a trust ledger. The plan covers 70 clinics and €3.6M recurring. Come switch them on." },
   { id: 'leap', go: 'splitlane', match: /\bbug|\bleap|\bfeb|\bamex|\bamerican express|\bedge ?case|\bbirthday/,
     text: "My favourite bug: an AMEX calendar that didn't believe in February 29th, so leap-day cardholders got no birthday rewards. I found it. There's a button on the next island that breaks it again." },
-  { id: 'where', go: 'sahaay', match: /\bwhere|\blocat|\brelocat|\bremote|\bvisa|\bmove|\beurope|\buk\b|\blondon|\bdubai|\bbangkok|\basia|\bmena|\bavailable|\bstart|\bnotice/,
+  { id: 'where', links: true, match: /\bwhere|\blocat|\brelocat|\bremote|\bvisa|\bmove|\beurope|\buk\b|\blondon|\bdubai|\bbangkok|\basia|\bmena|\bavailable|\bstart|\bnotice/,
     text: "I'm available right now and open to relocating. I've already built my career across India and Europe. Email me and we'll talk details." },
-  { id: 'contact', go: 'sahaay', match: /\bcontact|\bemail|\bmail|\blinkedin|\bgithub|\bcv\b|\bresume|\bcall|\btalk|\bmeet|\breach/,
-    text: "Easy. My email, LinkedIn and GitHub are all on the pier. The real me answers those." },
-  { id: 'pay', go: 'sahaay', match: /\bsalary|\bmoney do you want|\bcompensation|\bpay\b|\bday rate/,
+  { id: 'contact', links: true, match: /\bcontact|\bemail|\bmail|\blinkedin|\bgithub|\bcv\b|\bresume|\bcall|\btalk|\bmeet|\breach/,
+    text: "Easy, it's all right here. The real me answers these." },
+  { id: 'pay', links: true, match: /\bsalary|\bmoney do you want|\bcompensation|\bpay\b|\bday rate/,
     text: "That's one for the real Tarbiya. Email her and she'll give you a straight answer." },
   { id: 'weak', match: /\bweak|\bfail|\bworst|\bmistake/,
     text: "I open the hood even when nobody asked. Give me a dashboard and I'll ask to see the query. It's slower on day one and much faster by day ten." },

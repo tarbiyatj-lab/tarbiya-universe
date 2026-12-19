@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { byId, FRONT, LINKS, MODE, SUMMARY } from './data.js'
+import { byId, FRONT, GOALS, LINKS, MODE, SUMMARY, TOUR } from './data.js'
 import { Btn, LinkBtn } from './Island.jsx'
 import Tarbiya from './Tarbiya.jsx'
 
@@ -47,6 +47,32 @@ export function Summary({ onClose }) {
             <LinkBtn href={LINKS.linkedin} tone="sky" className="text-[18px]">LinkedIn</LinkBtn>
             <LinkBtn href={LINKS.classic} tone="paper" className="text-[18px]">The serious version</LinkBtn>
           </div>
+        </>
+      )}
+    </Sheet>
+  )
+}
+
+export function Goals({ onClose, onGo }) {
+  return (
+    <Sheet onClose={onClose} label="Six projects, six different goals">
+      {(close) => (
+        <>
+          <div className="flex items-start justify-between gap-4">
+            <h2 className="font-fat text-[32px] leading-none md:text-[46px]">Six projects, six different goals</h2>
+            <Btn tone="coral" onClick={close}>Close</Btn>
+          </div>
+          <ol className="mt-6 space-y-3">
+            {TOUR.map((id) => (
+              <li key={id}>
+                <button type="button" onClick={() => { close(); onGo(id) }} style={{ background: byId[id].color }}
+                  className="ink grid w-full items-center gap-x-6 gap-y-1 rounded-[22px] px-4 py-2.5 text-left transition-transform hover:-translate-y-0.5 active:translate-y-1 md:grid-cols-[250px_1fr]">
+                  <span><span className="font-fat block text-[23px] leading-tight">{GOALS[id].goal}</span><span className="block text-[17px] font-bold leading-tight">{byId[id].name}</span></span>
+                  <span className="text-[17px] font-semibold leading-snug md:text-[18px]">{GOALS[id].how} {GOALS[id].worth}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </>
       )}
     </Sheet>

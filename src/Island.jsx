@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { WHY } from './data.js'
+import { GOALS, WHY } from './data.js'
 
 const rand = (s) => { const n = Math.sin(s * 91.7) * 43758.5453; return n - Math.floor(n) }
 
@@ -78,7 +78,7 @@ export default function Island({ data, compact, awake, spotlight, boxes, decor, 
       <div className="relative" inert={sign || undefined}>{children}</div>
       {sign && (
         <button type="button" onClick={onVisit} aria-label={`Go to ${data.name}`} className="group absolute -inset-12 grid place-items-center rounded-[160px]">
-          <span className={`font-fat rounded-[70px] border-[14px] border-ink bg-paper leading-none shadow-[0_22px_0_#26143f] transition-transform group-hover:-translate-y-4 group-hover:rotate-2 ${compact ? 'px-8 py-6 text-[74px]' : 'px-16 py-10 text-[132px]'}`}>{data.name}</span>
+          <span className={`font-fat rounded-[70px] border-[14px] border-ink bg-paper text-center leading-none shadow-[0_22px_0_#26143f] transition-transform group-hover:-translate-y-4 group-hover:rotate-2 ${compact ? 'w-[590px] px-5 py-6 text-[92px]' : 'px-14 py-9 text-[124px]'}`}>{data.name}{GOALS[data.id] && <span className={`mt-3 block font-sans font-extrabold leading-none ${compact ? 'text-[68px]' : 'text-[64px]'}`}>{GOALS[data.id].goal}</span>}</span>
         </button>
       )}
     </section>
@@ -91,10 +91,12 @@ export default function Island({ data, compact, awake, spotlight, boxes, decor, 
 export function Head({ id, title, children, compact }) {
   const [open, setOpen] = useState(false)
   const { proof, sub, rows } = WHY[id]
+  const { goal, how, worth } = GOALS[id]
   return (
-    <header className={compact ? 'mb-4' : 'mb-5 flex items-end justify-between gap-8'}>
+    <>
+    <header className={compact ? 'mb-4' : 'mb-4 flex items-end justify-between gap-8'}>
       <div>
-        <h2 className={`font-fat leading-none ${compact ? 'text-[42px]' : 'text-[64px]'}`}>{title}</h2>
+        <h2 className={`font-fat leading-none ${compact ? 'text-[68px]' : 'text-[64px]'}`}>{title}</h2>
         <p className={`mt-2 font-semibold ${compact ? 'text-[18px]' : 'max-w-[620px] text-[21px] leading-snug'}`}>{children}</p>
       </div>
       <div className={compact ? 'mt-3 flex items-center justify-between gap-3' : 'w-[330px] shrink-0 pb-1'}>
@@ -112,6 +114,11 @@ export function Head({ id, title, children, compact }) {
         </dl>
       </Cover>
     </header>
+    <div className={`bg-ink font-semibold leading-snug text-paper ${compact ? 'mb-5 rounded-[22px] p-3 text-[17px]' : 'mb-5 flex items-center gap-4 rounded-full py-1.5 pl-1.5 pr-5 text-[18px]'}`}>
+      <p className={`shrink-0 rounded-full bg-mango px-4 py-1 font-extrabold text-ink ${compact ? 'mb-2 w-fit' : ''}`}>Goal: {goal}</p>
+      <p>{how} <span className="text-mango">{worth}</span></p>
+    </div>
+    </>
   )
 }
 
