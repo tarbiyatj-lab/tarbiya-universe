@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { byId, LINKS, PROMPTS, TOUR } from './data.js'
+import { GOALS, LINKS, PROMPTS, TOUR } from './data.js'
 import { useTyper } from './hooks.js'
-import { Btn, LinkBtn } from './Island.jsx'
+import { Btn, Icon, LinkBtn, Tap } from './Island.jsx'
 import Tarbiya from './Tarbiya.jsx'
 
 const TONES = ['bg-sky', 'bg-leaf', 'bg-blush', 'bg-paper']
@@ -30,8 +30,8 @@ export default function Hub({ compact, line, talking, onDone, onAsk, onGo, onGoa
           <AnimatePresence>
             {line.start && (
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 flex flex-wrap gap-3">
-                <Btn onClick={() => onGo(TOUR[0])}>Start with {byId[TOUR[0]].name}</Btn>
-                <Btn tone="paper" onClick={onGoals}>See all 6 goals</Btn>
+                <Tap><Btn onClick={() => onGo(TOUR[0])}>Show me your work</Btn></Tap>
+                <Btn tone="paper" onClick={onGoals}>See all 6 projects</Btn>
               </motion.div>
             )}
             {line.links && (
@@ -43,9 +43,9 @@ export default function Hub({ compact, line, talking, onDone, onAsk, onGo, onGoa
             )}
             {line.go && (
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-3 flex flex-wrap gap-3">
-                <Btn onClick={() => onGo(line.go)}>Take me to {byId[line.go].name}</Btn>
-                <Btn tone="paper" onClick={() => onGo('hub')}>Stay here</Btn>
-                {line.also && <Btn tone="paper" onClick={() => onGo(line.also)}>Or {byId[line.also].name}</Btn>}
+                <Btn onClick={() => onGo(line.go)}>See {GOALS[line.go].what}</Btn>
+                <Btn tone="paper" icon={null} onClick={() => onGo('hub')}>Stay here</Btn>
+                {line.also && <Btn tone="paper" onClick={() => onGo(line.also)}>Or {GOALS[line.also].what}</Btn>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -59,11 +59,12 @@ export default function Hub({ compact, line, talking, onDone, onAsk, onGo, onGoa
       </div>
 
       <div className={`ink relative rounded-[30px] bg-ink ${compact ? '-mt-3 p-3' : '-mt-4 p-4'}`}>
+        <p className={`mb-2.5 font-bold text-paper ${compact ? 'text-[17px]' : 'text-[19px]'}`}>Or click a question and I’ll answer it</p>
         <div className={`grid gap-3 ${compact ? '' : 'grid-cols-2'}`}>
           {PROMPTS.map((p, i) => (
             <motion.button key={p.id} type="button" whileHover={{ scale: 1.025, rotate: i % 2 ? 0.8 : -0.8 }} whileTap={{ scale: 0.95 }} onClick={() => onAsk(p.id)}
-              className={`min-h-[50px] rounded-[18px] px-4 py-2 text-left font-bold leading-tight ${TONES[i]} ${compact ? 'text-[17px]' : 'text-[19px]'}`}>
-              {p.chip}
+              className={`flex min-h-[50px] items-center justify-between gap-3 rounded-[18px] px-4 py-2 text-left font-bold leading-tight ${TONES[i]} ${compact ? 'text-[17px]' : 'text-[19px]'}`}>
+              {p.chip}<Icon />
             </motion.button>
           ))}
         </div>

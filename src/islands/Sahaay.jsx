@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { LINKS } from '../data.js'
 import { prefersCalm, useRunner } from '../hooks.js'
-import { Btn, Head, LinkBtn } from '../Island.jsx'
+import { Btn, Head, Icon, LinkBtn, Tap } from '../Island.jsx'
 
 // 70 clinics in a sunflower spiral. Deliberately nowhere in particular.
 const CLINICS = Array.from({ length: 70 }, (_, i) => {
@@ -41,7 +41,7 @@ export default function Sahaay({ compact, onWin }) {
 
   return (
     <div>
-      <Head id="sahaay" title="Sahaay Health" compact={compact}>A shared trust ledger for eldercare homes and clinics. Run your finger across the map to bring them online.</Head>
+      <Head id="sahaay" title="Sahaay Health" compact={compact}>A shared trust ledger for eldercare homes and clinics. Move across the map, or press the button, to bring 70 of them online.</Head>
       <div className={compact ? 'space-y-5' : 'grid grid-cols-[1fr_330px] gap-7'}>
         <div className="ink relative overflow-hidden rounded-[36px] bg-[#1F2A5C] shadow-[0_10px_0_#26143f]">
           <svg data-nopan viewBox="0 0 620 410" className="block w-full touch-none cursor-pointer" onPointerMove={hover} onPointerDown={hover} role="img" aria-label={`${lit.length} of 70 clinics connected`}>
@@ -65,7 +65,7 @@ export default function Sahaay({ compact, onWin }) {
           <p className="text-[19px] font-semibold leading-snug">It started with 40 doctor and patient interviews that I did first-hand. Then the sums: what does it earn if 70 facilities come on board?</p>
           <p className={`font-fat mt-4 leading-none tabular-nums ${compact ? 'text-[58px]' : 'text-[70px]'}`}>{money(lit.length * EACH)}</p>
           <p className="text-[18px] font-bold">modelled recurring revenue, from {lit.length} of 70 clinics</p>
-          <Btn className="mt-4 w-full" onClick={everyone}>{all ? 'Lights out' : 'Light up all 70'}</Btn>
+          <Tap show={!all} className="mt-4 w-full"><Btn className="w-full" onClick={everyone}>{all ? 'Start again' : 'Light up all 70'}</Btn></Tap>
         </div>
       </div>
 
@@ -83,8 +83,8 @@ export default function Sahaay({ compact, onWin }) {
         <div aria-hidden="true" className="absolute inset-x-0 top-1/2 -bottom-3 rounded-[16px] border-4 border-ink" style={{ background: 'repeating-linear-gradient(90deg, #C98448 0 56px, #26143F 56px 60px)' }} />
         <div className={`relative gap-3 ${compact ? 'grid grid-cols-2 px-3 pb-3' : 'flex justify-center pb-5'}`}>
           {__CV_READY__
-            ? <a href={LINKS.cv} download draggable="false" className={`chunky glow bg-mango text-[19px] ${compact ? 'col-span-2' : 'px-6'}`}>Download Technical PM CV</a>
-            : <LinkBtn href={LINKS.cvRequest} className={`glow text-[19px] ${compact ? 'col-span-2' : 'px-6'}`}>Request Technical PM CV</LinkBtn>}
+            ? <a href={LINKS.cv} download draggable="false" className={`chunky glow bg-mango text-[19px] ${compact ? 'col-span-2' : 'px-6'}`}>Download CV<Icon name="down" /></a>
+            : <LinkBtn href={LINKS.cvRequest} className={`glow text-[19px] ${compact ? 'col-span-2' : 'px-6'}`}>Request CV</LinkBtn>}
           <LinkBtn href={LINKS.linkedin} tone="sky" className="px-6 text-[19px]">LinkedIn</LinkBtn>
           <LinkBtn href={LINKS.github} tone="paper" className="px-6 text-[19px]">GitHub</LinkBtn>
           <LinkBtn href={LINKS.email} tone="coral" className={compact ? 'col-span-2 text-[19px]' : 'px-6 text-[19px]'}>tarbiya.jamil@hec.edu</LinkBtn>

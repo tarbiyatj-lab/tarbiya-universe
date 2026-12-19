@@ -4,7 +4,7 @@ import { byId, findAnswer, ANSWERS, FRONT, GREETING, ISLANDS, LINKS, ROUTES, TOU
 import { prefersCalm, useCompact, useRunner } from './hooks.js'
 import { useCamera } from './useCamera.js'
 import Sea from './Sea.jsx'
-import Island, { Palm, Rock } from './Island.jsx'
+import Island, { Icon, Palm, Rock } from './Island.jsx'
 import Dock, { MiniMap, TourNav, ZoomPad } from './Dock.jsx'
 import Hub from './Hub.jsx'
 import { Goals, Reward, Summary } from './Extras.jsx'
@@ -24,7 +24,7 @@ const DECOR = {
   azaadi: (w, h) => <><Palm x={w + 2} y={-h + 250} s={1} /><Rock x={-w + 60} y={h + 4} /></>,
   proddaily: (w, h) => <><Rock x={w - 40} y={-h + 70} s={0.8} /><Palm x={-w + 4} y={h - 60} s={1.1} flip /></>,
   gatekeeper: (w, h) => <><Rock x={-w + 20} y={-h + 60} s={0.8} /><Palm x={w - 6} y={h - 80} s={1.1} /></>,
-  payrail: (w, h) => <><Palm x={w + 2} y={-h + 250} s={1} flip /><Rock x={-w + 30} y={h - 10} /></>,
+  payrail: (w, h) => <><Palm x={w + 46} y={-h + 300} s={1} flip /><Rock x={-w + 30} y={h - 10} /></>,
   splitlane: (w, h) => <><Palm x={w + 2} y={-h + 250} s={1} /><Rock x={w - 60} y={h + 6} s={0.9} /></>,
   sahaay: (w, h) => <><Palm x={w + 2} y={-h + 250} s={1.1} /><Rock x={-w + 30} y={h - 20} s={0.9} /></>,
 }
@@ -117,7 +117,7 @@ export default function App() {
     const b = boxes.current[id]
     const { vw, vh } = cam
     const top = compact ? 152 : cam.vw < 1140 ? 128 : 78
-    const bottom = compact ? 150 : cam.vw < 1260 ? 178 : 112
+    const bottom = compact ? 150 : 112
     const side = compact ? 8 : 40
     const fitW = (vw - side * 2) / (b.w + (compact ? 22 : 170))
     const fitH = (vh - top - bottom) / (b.h + 56)
@@ -221,11 +221,11 @@ export default function App() {
   const win = useCallback((id) => setWon((w) => (w.has(id) ? w : new Set(w).add(id))), [])
   const left = FRONT.quest.filter((id) => !won.has(id))
   useEffect(() => {
-    if (left.length || rewarded.current) return
+    if (left.length || rewarded.current || here === 'splitlane') return // it has four games: never interrupt them
     rewarded.current = true
     const t = setTimeout(() => setSheet('reward'), 2600) // let them enjoy the last fix first
     return () => clearTimeout(t)
-  }, [left.length])
+  }, [left.length, here])
   useEffect(() => { if (here && !overviewed) history.replaceState(null, '', here === 'hub' ? location.pathname : `#${here}`) }, [here, overviewed])
   const teleport = (id) => { journey(async () => {}); go(id) }
   const contact = () => setSheet('summary')
@@ -274,6 +274,7 @@ export default function App() {
         className="ink pointer-events-auto flex items-center gap-2 rounded-full bg-mango px-3 py-1 text-[14px] font-bold shadow-[0_4px_0_#26143f] transition-transform hover:scale-105 active:translate-y-1 md:text-[16px]">
         <span className="max-md:hidden">{left.length ? <><span className="min-[1140px]:max-[1399px]:hidden">{FRONT.questName}</span><span className="hidden min-[1140px]:max-[1399px]:inline">Quest</span></> : 'Reward'}</span>
         <span className="flex gap-1">{FRONT.quest.map((id) => <motion.span key={id} animate={won.has(id) ? { scale: [1, 1.8, 1], rotate: [0, 200, 360] } : {}} className={`size-[16px] rounded-full border-[3px] border-ink ${won.has(id) ? 'bg-leaf' : 'bg-paper'}`} />)}</span>
+        <Icon className="size-[15px] max-md:hidden" />
       </button>
       </div>
           <p className="ink hidden rounded-full bg-leaf px-4 py-1 text-[15px] font-bold min-[1640px]:block">{FRONT.place}</p>
@@ -307,7 +308,7 @@ export default function App() {
       </AnimatePresence>
 
       <Dock here={here} visited={visited} spotlight={spotlight} onGo={teleport} />
-      {!overviewed && <TourNav at={stop} onGo={teleport} onGoals={() => setSheet('goals')} onFinish={() => setSheet('summary')} />}
+      {!overviewed && <TourNav at={stop} compact={compact} onGo={teleport} onFinish={() => setSheet('summary')} />}
       <ZoomPad cam={cam} onOverview={() => { journey(async () => {}); overview() }} />
       {!compact && <MiniMap cam={cam} boxes={boxes} here={here} onGrab={() => { journey(async () => {}); lastGo.current = null }} />}
       <span className="sr-only"><button type="button" onClick={contact}>Skip to contact details</button></span>

@@ -101,14 +101,14 @@ export function Head({ id, title, children, compact }) {
       </div>
       <div className={compact ? 'mt-3 flex items-center justify-between gap-3' : 'w-[330px] shrink-0 pb-1'}>
         <p className={compact ? 'min-w-0' : 'mb-2'}><span className={`font-fat block leading-none ${compact ? 'text-[23px]' : 'text-[31px]'}`}>{proof}</span><span className="block text-[16px] font-semibold leading-tight">{sub}</span></p>
-        <Btn tone="paper" onClick={() => setOpen(true)} className={`shrink-0 text-[17px] ${compact ? '!px-3' : ''}`}>How I decided</Btn>
+        <Btn onClick={() => setOpen(true)} className={`beat shrink-0 ${compact ? '!px-3 text-[17px]' : 'text-[19px]'}`}>{compact ? 'How I decided' : 'See how I decided'}</Btn>
       </div>
       <Cover open={open} onClose={() => setOpen(false)} title={`${title}: how I decided`} compact={compact}>
-        <dl className={compact ? 'space-y-4' : 'space-y-6'}>
+        <dl className={compact ? 'space-y-4' : 'flex flex-1 flex-col justify-evenly gap-5 pb-4'}>
           {rows.map(([k, v], i) => (
-            <motion.div key={k} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.06 * i, type: 'spring', stiffness: 260, damping: 20 }} className={compact ? '' : 'grid grid-cols-[170px_1fr] items-baseline gap-5'}>
-              <dt className={`font-fat leading-tight ${compact ? 'text-[23px]' : 'text-[30px]'}`}>{k}</dt>
-              <dd className={`font-semibold leading-snug ${compact ? 'text-[18px]' : 'text-[24px]'}`}>{v}</dd>
+            <motion.div key={k} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.06 * i, type: 'spring', stiffness: 260, damping: 20 }} className={compact ? '' : 'grid grid-cols-[200px_1fr] items-baseline gap-6'}>
+              <dt className={`font-fat leading-tight ${compact ? 'text-[23px]' : 'text-[36px]'}`}>{k}</dt>
+              <dd className={`font-semibold leading-snug ${compact ? 'text-[18px]' : 'text-[29px]'}`}>{v}</dd>
             </motion.div>
           ))}
         </dl>
@@ -128,10 +128,10 @@ export function Cover({ open, onClose, title, compact, children }) {
     <AnimatePresence>
       {open && (
         <motion.div role="region" aria-label={title} initial={{ scale: 0.85, rotate: -2, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} transition={{ type: 'spring', stiffness: 280, damping: 21 }}
-          className={`ink absolute inset-x-0 top-0 z-20 rounded-[36px] bg-paper shadow-[0_12px_0_#26143f] ${compact ? 'min-h-[640px] p-5' : 'min-h-full p-10'}`}>
+          className={`ink absolute inset-x-0 top-0 z-20 rounded-[36px] bg-paper shadow-[0_12px_0_#26143f] ${compact ? 'min-h-[640px] p-5' : 'flex min-h-full flex-col p-10'}`}>
           <div className="mb-6 flex items-start justify-between gap-4">
             <h3 className={`font-fat leading-none ${compact ? 'text-[28px]' : 'text-[40px]'}`}>{title}</h3>
-            <Btn tone="coral" autoFocus onClick={onClose} className="shrink-0">Close</Btn>
+            <Btn tone="coral" icon="x" autoFocus onClick={onClose} className="shrink-0">Close</Btn>
           </div>
           {children}
         </motion.div>
@@ -141,9 +141,30 @@ export function Cover({ open, onClose, title, compact, children }) {
 }
 
 const FILL = { mango: 'bg-mango', coral: 'bg-coral', paper: 'bg-paper', leaf: 'bg-leaf', sky: 'bg-sky', blush: 'bg-blush' }
-export const Btn = ({ tone = 'mango', className = '', ...p }) => <button type="button" className={`chunky text-[18px] ${FILL[tone]} ${className}`} {...p} />
+const ICONS = { go: 'M3 10h12M10 4l6 6-6 6', x: 'M5 5l10 10M15 5L5 15', down: 'M10 2v11M5 8l5 5 5-5M3 17h14' }
+export const Icon = ({ name = 'go', className = 'size-[18px]' }) => <svg viewBox="0 0 20 20" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="3.400" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name]} /></svg>
+
+// Buttons that do something carry an arrow. Buttons that pick an option carry a radio dot.
+export const Btn = ({ tone = 'mango', className = '', icon = 'go', children, ...p }) => (
+  <button type="button" className={`chunky text-[18px] ${FILL[tone]} ${className}`} {...p}>
+    {'aria-pressed' in p && <span aria-hidden="true" className="grid size-[19px] shrink-0 place-items-center rounded-full border-[3px] border-current">{p['aria-pressed'] && <span className="size-[7px] rounded-full bg-mango" />}</span>}
+    <span>{children}</span>
+    {!('aria-pressed' in p) && icon && <Icon name={icon} />}
+  </button>
+)
+// A tapping hand on the one thing to press first. It leaves once you have pressed it.
+export const Tap = ({ show = true, className = '', children }) => (
+  <span className={`relative inline-flex ${className}`}>
+    {children}
+    {show && (
+      <svg aria-hidden="true" className="tap pointer-events-none absolute -bottom-7 right-1 z-10" width="46" height="52" viewBox="0 0 46 52" fill="#FFFDF6" stroke="#26143F" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M14 30V8a4.500 4.500 0 0 1 9 0v15l13 3c4 1 6 4 5 8l-3 10c-1 4-3 5-7 5H21c-3 0-5-1-7-4L5 34c-3-5 3-9 6-6Z" /><path d="M23 23v6M30 25v5" fill="none" />
+      </svg>
+    )}
+  </span>
+)
 export const LinkBtn = ({ tone = 'mango', className = '', href, children, ...p }) => (
-  <a href={href} draggable="false" {...(/^https?:/.test(href) ? { target: '_blank', rel: 'noreferrer' } : {})} className={`chunky text-[18px] ${FILL[tone]} ${className}`} {...p}>{children}{/^https?:/.test(href) && <svg viewBox="0 0 20 20" width="20" height="20" className="shrink-0" fill="none" stroke="currentColor" strokeWidth="3.600" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 16L16 4M7 4h9v9" /></svg>}</a>
+  <a href={href} draggable="false" {...(/^https?:/.test(href) ? { target: '_blank', rel: 'noreferrer' } : {})} className={`chunky text-[18px] ${FILL[tone]} ${className}`} {...p}>{children}{/^https?:/.test(href) ? <svg viewBox="0 0 20 20" width="20" height="20" className="shrink-0" fill="none" stroke="currentColor" strokeWidth="3.600" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 16L16 4M7 4h9v9" /></svg> : <Icon />}</a>
 )
 
 export const Palm = ({ x, y, s = 1, flip }) => (

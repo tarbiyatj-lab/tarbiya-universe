@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { byId, FRONT, GOALS, LINKS, MODE, SUMMARY, TOUR } from './data.js'
-import { Btn, LinkBtn } from './Island.jsx'
+import { Btn, Icon, LinkBtn } from './Island.jsx'
 import Tarbiya from './Tarbiya.jsx'
 
 // Native dialog: focus, Escape and background blocking come for free.
@@ -15,7 +15,7 @@ function Sheet({ onClose, label, children }) {
 }
 
 const Cv = () => __CV_READY__
-  ? <a href={LINKS.cv} download className="chunky bg-mango text-[18px]">Download CV</a>
+  ? <a href={LINKS.cv} download className="chunky bg-mango text-[18px]">Download CV<Icon name="down" /></a>
   : <LinkBtn href={LINKS.cvRequest} className="text-[18px]">Request CV</LinkBtn>
 
 export function Summary({ onClose }) {
@@ -25,7 +25,7 @@ export function Summary({ onClose }) {
         <>
           <div className="flex items-start justify-between gap-4">
             <h2 className="font-fat text-[34px] leading-none md:text-[50px]">Me, in 60 seconds</h2>
-            <Btn tone="coral" onClick={close}>Close</Btn>
+            <Btn tone="coral" icon="x" onClick={close}>Close</Btn>
           </div>
           <p className="mt-3 max-w-[640px] text-[19px] font-semibold leading-snug md:text-[22px]">{SUMMARY.line}</p>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
@@ -60,7 +60,7 @@ export function Goals({ onClose, onGo }) {
         <>
           <div className="flex items-start justify-between gap-4">
             <h2 className="font-fat text-[32px] leading-none md:text-[46px]">Six projects, six different goals</h2>
-            <Btn tone="coral" onClick={close}>Close</Btn>
+            <Btn tone="coral" icon="x" onClick={close}>Close</Btn>
           </div>
           <ol className="mt-6 space-y-3">
             {TOUR.map((id) => (
@@ -68,7 +68,7 @@ export function Goals({ onClose, onGo }) {
                 <button type="button" onClick={() => { close(); onGo(id) }} style={{ background: byId[id].color }}
                   className="ink grid w-full items-center gap-x-6 gap-y-1 rounded-[22px] px-4 py-2.5 text-left transition-transform hover:-translate-y-0.5 active:translate-y-1 md:grid-cols-[250px_1fr]">
                   <span><span className="font-fat block text-[23px] leading-tight">{GOALS[id].goal}</span><span className="block text-[17px] font-bold leading-tight">{byId[id].name}</span></span>
-                  <span className="text-[17px] font-semibold leading-snug md:text-[18px]">{GOALS[id].how} {GOALS[id].worth}</span>
+                  <span className="flex items-center justify-between gap-3 text-[17px] font-semibold leading-snug md:text-[18px]"><span>{GOALS[id].how} {GOALS[id].worth}</span><Icon className="size-[22px]" /></span>
                 </button>
               </li>
             ))}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LINKS } from '../data.js'
 import { prefersCalm, useRunner } from '../hooks.js'
-import { Btn, Head, LinkBtn } from '../Island.jsx'
+import { Btn, Head, LinkBtn, Tap } from '../Island.jsx'
 
 const JARGON = [
   { id: 'apr', label: 'APR compounding', scary: 'A nominal APR of 24%, compounding monthly, capitalises accrued interest into principal.',
@@ -75,6 +75,7 @@ export default function Azaadi({ compact, active, onWin }) {
               ? 'Waits a beat longer and shows you the picture. With money, I’d rather be right than fast.'
               : 'Starts talking sooner, but you lose the picture. Silence feels broken in a voice app, so this one is tempting.'}
           </p>
+          <p className="mt-5 text-[18px] font-bold">3. Press the microphone to hear it in plain words</p>
         </div>
 
         {/* the radio */}
@@ -87,7 +88,7 @@ export default function Azaadi({ compact, active, onWin }) {
                   <p className={`font-fat leading-tight text-[#FF8FA6] ${compact ? 'text-[23px]' : 'text-[30px]'}`}>“{pick.scary}”</p>
                 </motion.div>
               )}
-              {phase === 'idle' && <p className="mt-auto pt-4 text-[19px] font-semibold">Nobody talks like this at dinner. Hit the mic.</p>}
+              {phase === 'idle' && <p className="mt-auto pt-4 text-[19px] font-semibold">Nobody talks like this at dinner. Press the mic for plain words.</p>}
               {phase === 'listening' && <p className="mt-auto pt-4 text-[19px] font-semibold">Listening. And wincing.</p>}
               {phase === 'checking' && (
                 <ul className="mt-auto space-y-1.5 pt-4">
@@ -120,13 +121,13 @@ export default function Azaadi({ compact, active, onWin }) {
 
             <div className={`mt-4 flex items-center justify-center ${compact ? 'gap-3' : 'gap-6'}`}>
               <Waves on={phase === 'listening' || phase === 'speaking'} n={compact ? 6 : 10} />
-              <div className="relative">
+              <Tap show={phase === 'idle'}>
                 {phase === 'listening' && [0, 0.5].map((d) => <span key={d} className="absolute inset-0 rounded-full bg-mango" style={{ animation: `ring 1s ${d}s ease-out infinite` }} />)}
                 <motion.button type="button" aria-label={busy ? 'Azaadi is busy' : `Ask Azaadi to explain ${pick.label}`} onClick={talk} disabled={busy} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.85 }}
                   className={`ink relative grid size-[92px] place-items-center rounded-full shadow-[0_6px_0_#26143f] ${phase === 'listening' ? 'bg-coral' : 'bg-mango'}`}>
                   <svg viewBox="0 0 40 40" width="50" height="50" fill="none" stroke="#26143F" strokeWidth="3.600" strokeLinecap="round"><rect x="14.500" y="4" width="11" height="19" rx="5.500" fill="#FFFDF6" /><path d="M8.500 18.500a11.500 11.500 0 0 0 23 0M20 30v6M14 36h12" /></svg>
                 </motion.button>
-              </div>
+              </Tap>
               <Waves on={phase === 'listening' || phase === 'speaking'} n={compact ? 6 : 10} />
             </div>
           </div>

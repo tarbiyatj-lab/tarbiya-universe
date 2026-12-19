@@ -79,6 +79,11 @@ h1, h2, h3 { text-wrap: balance; }
 .jitter { animation: jitter .22s linear infinite; }
 .flow { animation: flow .8s linear infinite; }
 .puff { animation: puff 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes tap { 0%, 55%, 100% { transform: translate(5px, 8px) rotate(-14deg); } 72% { transform: translate(-3px, -4px) rotate(-14deg) scale(.9); } }
+.tap { animation: tap 1.3s ease-in-out infinite; filter: drop-shadow(0 3px 0 #26143f55); }
+@keyframes beat { 0%, 86%, 100% { transform: none; } 90% { transform: rotate(-3deg) scale(1.05); } 95% { transform: rotate(3deg) scale(1.05); } }
+.beat { animation: beat 4.5s ease-in-out infinite; }
+.beat:hover { animation: none; }
 .glow { animation: glow 2s ease-in-out infinite; }
 .spot { animation: spot .7s ease-in-out infinite; }
 

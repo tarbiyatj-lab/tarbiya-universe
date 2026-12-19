@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LINKS } from '../data.js'
-import { Btn, Head, LinkBtn } from '../Island.jsx'
+import { Btn, Head, LinkBtn, Tap } from '../Island.jsx'
 
 const NOISE = ['47 open tabs', 'Thread, 1 of 38', '10 hot takes', 'Must read!!!', 'AI will end AI', 'Free webinar', 'Growth hack', 'Repost', 'Newsletter #212']
 const BRIEFS = [['Duolingo', 'Why streaks beat grammar'], ['Cursor', 'An editor rebuilt around the model'], ['Linear', 'Speed as the whole feature'], ['Figma', 'The browser was the moat'], ['Notion', 'Lego for paperwork']]
@@ -64,7 +64,7 @@ export default function ProdDaily({ compact, active, visited, onWin }) {
             {!loaded && <p className="absolute inset-0 grid place-items-center text-[20px] font-bold text-paper">Warming up the machine</p>}
             {loaded && !on && (
               <div className="absolute inset-0 grid place-items-center bg-ink/35">
-                <Btn onClick={() => { setOn(true); onWin() }} className="text-[21px]">Switch it on and drive</Btn>
+                <Tap><Btn onClick={() => { setOn(true); onWin() }} className="text-[21px]">Click to try the real app</Btn></Tap>
               </div>
             )}
           </div>

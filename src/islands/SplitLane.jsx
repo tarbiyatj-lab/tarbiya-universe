@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useRunner } from '../hooks.js'
-import { Btn, Head } from '../Island.jsx'
+import { Btn, Head, Tap } from '../Island.jsx'
 
 const L = { stroke: '#26143F', strokeWidth: 6, strokeLinejoin: 'round', strokeLinecap: 'round' }
 
@@ -32,9 +32,20 @@ const BANDS = [
   { name: 'Hilltop', y: 56, price: 'Low premium', say: 'Dry as my humour. No reason to overcharge.' },
 ]
 
+const GAMES = [
+  ['server', 'The slow AI', 'KBC. The bank’s AI assistant crawls at rush hour. Find out why.'],
+  ['leap', 'The missing birthday', 'American Express. Some cardholders never got their birthday reward. Roll the date and watch.'],
+  ['flood', 'The flood map', 'KBC. The higher a house sits, the less likely it floods. Move it and watch the price.'],
+  ['gdpr', 'The forgotten files', 'KBC. Old customer files should have been deleted. Find the four ghosts.'],
+]
+
 export default function SplitLane({ compact, onWin }) {
   const [state, setState] = useState('closed') // closed | melt | split
-  const [toy, setToy] = useState(null)
+  const [game, setGame] = useState('server')
+  const [beaten, setBeaten] = useState(() => new Set())
+  const toy = game === 'server' ? null : game
+  const at = GAMES.findIndex(([id]) => id === game)
+  const beat = (id) => setBeaten((b) => (b.has(id) ? b : new Set(b).add(id)))
   const melt = state === 'melt'
   const split = state === 'split'
   const spring = { type: 'spring', stiffness: 110, damping: 13 }
@@ -42,13 +53,23 @@ export default function SplitLane({ compact, onWin }) {
 
   return (
     <div>
-      <Head id="splitlane" title="Split-Lane" compact={compact}>It’s 9:00 AM at a bank. KATE, the AI assistant, is crawling and customers are giving up. Looks like an AI problem.</Head>
+      <Head id="splitlane" title="Split-Lane" compact={compact}>Four real problems, four tiny games. In each one the cause was hiding underneath.</Head>
+
+      <div role="group" aria-label="Pick a game" className={`mb-4 grid gap-3 ${compact ? 'grid-cols-2' : 'grid-cols-4'}`}>
+        {GAMES.map(([id, name], i) => (
+          <button key={id} type="button" aria-pressed={game === id} onClick={() => setGame(id)} className={`chunky !justify-start bg-paper !px-3 text-left leading-tight ${compact ? 'text-[16px]' : 'text-[18px]'}`}>
+            <span className={`font-fat grid size-[32px] shrink-0 place-items-center rounded-full border-[3px] border-ink text-[17px] text-ink ${beaten.has(id) ? 'bg-leaf' : 'bg-mango'}`}>{beaten.has(id) ? <svg viewBox="0 0 10 10" className="size-4"><path d="M1.500 5.500 4 8l4.500-6" fill="none" stroke="#26143F" strokeWidth="2" /></svg> : i + 1}</span>
+            <span className="text-left"><span className="block text-[14px] font-semibold">Game {i + 1} of 4</span>{name}</span>
+          </button>
+        ))}
+      </div>
+      <p className={`mb-4 font-bold leading-snug ${compact ? 'text-[18px]' : 'text-[21px]'}`}>{GAMES[at][2]}</p>
 
       {toy && (
-        <motion.div key={toy} initial={{ opacity: 0, scale: 0.94, rotate: -1 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 20 }} className={`ink flex flex-col justify-center rounded-[36px] bg-paper shadow-[0_10px_0_#26143f] ${compact ? 'min-h-[430px] p-4' : 'min-h-[395px] p-8'}`}>
-          {toy === 'leap' && <Leap compact={compact} />}
-          {toy === 'flood' && <Flood compact={compact} />}
-          {toy === 'gdpr' && <Gdpr />}
+        <motion.div key={toy} initial={{ opacity: 0, scale: 0.94, rotate: -1 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 20 }} className={`ink flex flex-col justify-center rounded-[36px] bg-paper shadow-[0_10px_0_#26143f] ${compact ? 'min-h-[430px] p-4' : 'min-h-[375px] p-8'}`}>
+          {toy === 'leap' && <Leap compact={compact} onDone={() => beat('leap')} />}
+          {toy === 'flood' && <Flood compact={compact} onDone={() => beat('flood')} />}
+          {toy === 'gdpr' && <Gdpr onDone={() => beat('gdpr')} />}
         </motion.div>
       )}
       <div className={toy ? 'hidden' : compact ? '' : 'grid grid-cols-[1fr_300px] gap-7'}>
@@ -97,34 +118,30 @@ export default function SplitLane({ compact, onWin }) {
               <motion.div initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 11 }}>
                 <p className="font-fat text-[38px] leading-none">-25% latency</p><p className="font-fat mt-1 text-[38px] leading-none">+8% CSAT</p>
               </motion.div>
-            ) : <p className="pt-2 text-[19px] font-semibold leading-snug">{melt ? 'There it is. Branch staff and KATE, fighting over the same table at rush hour.' : 'Something in there is smoking. Have a look.'}</p>}
+            ) : <p className="pt-2 text-[19px] font-semibold leading-snug">{melt ? 'There it is. Branch staff and KATE, the AI, fighting over one table. Give each their own lane.' : 'Everyone blamed the AI. Open it up and look.'}</p>}
           </div>
-          {state === 'closed' && <Btn tone="paper" className="glow text-[21px]" onClick={() => setState('melt')}>Pop the server hood</Btn>}
-          {melt && <Btn tone="leaf" className="glow text-[20px]" onClick={() => { setState('split'); onWin() }}>Split Read/Write Architecture</Btn>}
+          {state === 'closed' && <Tap><Btn className="text-[21px]" onClick={() => setState('melt')}>Pop the server hood</Btn></Tap>}
+          {melt && <Tap><Btn tone="leaf" className="text-[20px]" onClick={() => { setState('split'); onWin(); beat('server') }}>Split Read/Write Architecture</Btn></Tap>}
           {split && <Btn tone="paper" onClick={() => setState('closed')}>Break it again</Btn>}
         </div>
       </div>
 
-      <p className={`mb-3 font-bold ${compact ? 'mt-6 text-[19px]' : 'mt-7 text-[21px]'}`}>
-        {toy ? <button type="button" onClick={() => setToy(null)} className="underline decoration-[3px] underline-offset-4">Back to the server</button> : 'Other things I found by looking underneath:'}
-      </p>
-      <div className={`flex gap-3 ${compact ? 'flex-col' : ''}`}>
-        {[['leap', 'Test the Feb-29 Leap-Day Bug', 'mango'], ['flood', 'Put a house on a flood map', 'sky'], ['gdpr', 'Find the forgotten records', 'leaf']].map(([id, label, tone]) => (
-          <Btn key={id} tone={tone} aria-pressed={toy === id} onClick={() => setToy(toy === id ? null : id)} className={compact ? '' : 'flex-1'}>{label}</Btn>
-        ))}
+      <div className={`mt-6 flex flex-wrap items-center gap-4 ${compact ? 'min-h-[104px]' : 'min-h-[52px]'}`}>
+        <p className="pl-4 text-[19px] font-bold">{beaten.size} of 4 solved</p>
+        {beaten.has(game) && at < 3 && <Btn onClick={() => setGame(GAMES[at + 1][0])}>Next game: {GAMES[at + 1][1].toLowerCase()}</Btn>}
       </div>
     </div>
   )
 }
 
-function Leap({ compact }) {
+function Leap({ compact, onDone }) {
   const [day, setDay] = useState('ready') // ready | skipped | fixed
   const run = useRunner()
   const [flip, setFlip] = useState(28)
   const go = (fixed) => run(async (wait) => {
     setDay('ready'); setFlip(28)
     await wait(700)
-    if (fixed) { setFlip(29); setDay('fixed') } else { setFlip(1); setDay('skipped') }
+    if (fixed) { setFlip(29); setDay('fixed'); onDone() } else { setFlip(1); setDay('skipped') }
   })
   return (
     <div className={`flex items-center gap-6 ${compact ? 'flex-col' : ''}`}>
@@ -144,14 +161,14 @@ function Leap({ compact }) {
           {day === 'skipped' && 'Straight to March. The old AMEX calendar skipped the 29th, so leap-day cardholders got no birthday rewards. I caught it, and it got fixed.'}
           {day === 'fixed' && 'The 29th exists! Cake, rewards, everyone’s happy.'}
         </p>
-        <div className="mt-3 flex flex-wrap gap-3"><Btn tone="coral" onClick={() => go(false)}>Roll the buggy date</Btn>{day !== 'ready' && <Btn tone="leaf" onClick={() => go(true)}>Patch it</Btn>}</div>
+        <div className="mt-3 flex flex-wrap gap-3"><Tap show={day === 'ready' && flip === 28}><Btn tone="coral" onClick={() => go(false)}>Roll the buggy date</Btn></Tap>{day !== 'ready' && <Btn tone="leaf" onClick={() => go(true)}>Patch it</Btn>}</div>
         <p className="mt-4 text-[18px] font-semibold leading-snug">Same team, less cake: I automated lost and stolen card deregistration for LATAM. Resolution time dropped 30%.</p>
       </div>
     </div>
   )
 }
 
-function Flood({ compact }) {
+function Flood({ compact, onDone }) {
   const [b, setB] = useState(0)
   const band = BANDS[b]
   return (
@@ -164,7 +181,7 @@ function Flood({ compact }) {
         </motion.g>
       </svg>
       <div className="flex-1">
-        <div className="flex flex-wrap gap-2">{BANDS.map((x, i) => <Btn key={x.name} tone="paper" aria-pressed={i === b} onClick={() => setB(i)} className="!px-3 text-[17px]">{x.name}</Btn>)}</div>
+        <div className="flex flex-wrap gap-2">{BANDS.map((x, i) => <Btn key={x.name} tone="paper" aria-pressed={i === b} onClick={() => { setB(i); if (i) onDone() }} className="!px-3 text-[17px]">{x.name}</Btn>)}</div>
         <p className="font-fat mt-4 text-[28px] leading-none">{band.price}</p><p className="text-[19px] font-semibold">{band.say}</p>
         <p className="mt-3 text-[18px] font-semibold leading-snug">At KBC I matched policy tables with flood maps and co-designed a three-band elevation model with the underwriters. Claims losses fell.</p>
       </div>
@@ -172,7 +189,7 @@ function Flood({ compact }) {
   )
 }
 
-function Gdpr() {
+function Gdpr({ onDone }) {
   const [found, setFound] = useState([])
   const ghosts = [3, 8, 12, 17]
   const all = found.length === ghosts.length
@@ -184,7 +201,7 @@ function Gdpr() {
           const ghost = ghosts.includes(i)
           const gone = found.includes(i)
           return (
-            <motion.button key={i} type="button" aria-label={ghost ? 'Forgotten record' : 'Record in use'} disabled={gone} onClick={() => ghost && setFound((f) => [...f, i])} whileTap={{ scale: 0.8, rotate: ghost ? 0 : 12 }} animate={gone ? { y: -40, opacity: 0, scale: 1.4 } : { y: 0, opacity: 1 }}>
+            <motion.button key={i} type="button" aria-label={ghost ? 'Forgotten record' : 'Record in use'} disabled={gone} onClick={() => { if (!ghost) return; if (found.length === ghosts.length - 1) onDone(); setFound((f) => [...f, i]) }} whileTap={{ scale: 0.8, rotate: ghost ? 0 : 12 }} animate={gone ? { y: -40, opacity: 0, scale: 1.4 } : { y: 0, opacity: 1 }}>
               <svg width="52" height="56" viewBox="0 0 52 56" {...L} strokeWidth="4.500" aria-hidden="true">
                 {ghost ? <><path d="M8 50V24C8 2 44 2 44 24V50L35 43L26 50L17 43Z" fill="#E4DAFF" /><circle cx="20" cy="24" r="2.500" fill="#26143F" /><circle cx="33" cy="24" r="2.500" fill="#26143F" /></> : <><path d="M8 6H32L44 18V50H8Z" fill="#FFE08A" /><path d="M17 26H34M17 36H28" /></>}
               </svg>

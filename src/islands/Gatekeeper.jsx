@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useRunner } from '../hooks.js'
 import { AGENTS, ROADMAP } from '../data.js'
-import { Btn, Cover, Head } from '../Island.jsx'
+import { Btn, Cover, Head, Icon, Tap } from '../Island.jsx'
 
 const GATES = ['Truth', 'Nothing lost', 'Draft', 'Right box', 'Safe send', 'Ready']
 const WHAT = ['Checked against the live calendar and sent mail?', 'Every saved item handled first?', 'Does it match the source?', 'Anything left over from the last task?', 'Is the note really attached?', 'All complete? Then Tarbiya decides.']
@@ -17,7 +17,7 @@ function Bot({ kind, busy, mad, compact }) {
   const c = { plan: '#FFB81F', comms: '#5AB8FF', qa: mad ? '#FF5D5D' : '#7CCB3F' }[kind]
   const eye = mad && kind === 'qa' ? <><path d="M42 56l18 8M98 56l-18 8" /><circle cx="54" cy="70" r="5" fill="#26143F" /><circle cx="86" cy="70" r="5" fill="#26143F" /></> : <g className="blinky"><circle cx="54" cy="66" r="7" fill="#26143F" /><circle cx="86" cy="66" r="7" fill="#26143F" /></g>
   return (
-    <motion.svg viewBox="0 0 140 170" className={compact ? 'h-[112px]' : 'h-[164px]'} style={{ overflow: 'visible' }} animate={busy ? { y: [0, -12, 0], rotate: [0, -3, 3, 0] } : { y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: busy ? 0.5 : 2.8 }}
+    <motion.svg viewBox="0 0 140 170" className={compact ? 'h-[88px]' : 'h-[118px]'} style={{ overflow: 'visible' }} animate={busy ? { y: [0, -12, 0], rotate: [0, -3, 3, 0] } : { y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: busy ? 0.5 : 2.8 }}
       stroke="#26143F" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" fill="none" aria-hidden="true">
       <path d="M70 34V16" /><circle cx="70" cy="11" r="8" fill={busy ? '#FFF27A' : '#FFFDF6'} />
       <path d="M26 118q-20 6-16 26M114 118q20 6 16 26" strokeWidth="9" />
@@ -33,7 +33,7 @@ function Bot({ kind, busy, mad, compact }) {
 }
 
 export default function Gatekeeper({ compact, onWin }) {
-  const [about, setAbout] = useState(null) // which agent's file is open
+  const [about, setAbout] = useState(null) // an agent id, or 'roadmap'
   const [step, setStep] = useState(-1) // -1 parked, 0..5 at a gate, 6 delivered
   const [job, setJob] = useState(null)
   const [zap, setZap] = useState(false)
@@ -41,6 +41,7 @@ export default function Gatekeeper({ compact, onWin }) {
   const [n, setN] = useState({ bad: 0, good: 0 })
   const run = useRunner()
   const busy = job && !job.end
+  const agent = AGENTS.find((g) => g.id === about)
 
   const send = (bad) => run(async (wait) => {
     const key = bad ? 'bad' : 'good'
@@ -64,38 +65,51 @@ export default function Gatekeeper({ compact, onWin }) {
     <div>
       <Head id="gatekeeper" title="Gatekeeper" compact={compact}>My own AI chief of staff, for planning, inbox, coursework and club work. Three agents do the work. Six plain code checks decide what gets through.</Head>
 
-      <div className={`grid grid-cols-3 ${compact ? 'gap-1' : 'gap-6'}`}>
+      <div className={`grid ${compact ? 'grid-cols-2 gap-3' : 'grid-cols-[1fr_1fr_1fr_190px] gap-4'}`}>
         {AGENTS.map((g) => (
-          <motion.button key={g.id} type="button" onClick={() => setAbout(g.id)} aria-label={`Meet ${g.name} and see the roadmap`} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.94 }} className={`flex items-center text-left ${compact ? 'flex-col !text-center' : 'gap-3'}`}>
+          <motion.button key={g.id} type="button" onClick={() => setAbout(g.id)} aria-label={`Meet ${g.name}, ${g.role}`} whileHover={{ y: -4 }} whileTap={{ y: 4 }} className={`ink flex items-center rounded-[24px] bg-paper text-left shadow-[0_6px_0_#26143f] ${compact ? 'flex-col p-2 !text-center' : 'gap-3 px-3 py-2'}`}>
             <Bot kind={g.id} busy={working[g.id]} mad={zap || (blocked && g.id === 'qa')} compact={compact} />
-            <span><span className={`font-fat block leading-none ${compact ? 'text-[25px]' : 'text-[34px]'}`}>{g.name}</span><span className={`block font-semibold leading-tight ${compact ? 'text-[15px]' : 'text-[18px]'}`}>{g.role}</span><span className="text-[15px] font-bold underline decoration-2 underline-offset-2">Open file</span></span>
+            <span><span className={`font-fat block leading-none ${compact ? 'text-[25px]' : 'text-[30px]'}`}>{g.name}</span><span className="block text-[16px] font-semibold leading-tight">{g.role}</span><span className={`mt-1.5 flex items-center gap-1.5 text-[16px] font-extrabold ${compact ? 'justify-center' : ''}`}>Meet {g.name}<Icon className="size-[15px]" /></span></span>
           </motion.button>
         ))}
+        <motion.button type="button" onClick={() => setAbout('roadmap')} whileHover={{ y: -4 }} whileTap={{ y: 4 }} className={`ink flex flex-col justify-center rounded-[24px] bg-mango px-4 py-2 text-left shadow-[0_6px_0_#26143f]`}>
+          <span className={`font-fat block leading-none ${compact ? 'text-[24px]' : 'text-[28px]'}`}>Roadmap</span><span className="mt-1 block text-[16px] font-semibold leading-tight">What broke, and what I changed</span><span className="mt-1.5 flex items-center gap-1.5 text-[16px] font-extrabold">v1 to v4<Icon className="size-[15px]" /></span>
+        </motion.button>
       </div>
 
-      <Cover open={!!about} onClose={() => setAbout(null)} title="Viv, Tara and Thea" compact={compact}>
-        <div className={compact ? 'space-y-4' : 'grid grid-cols-3 gap-6'}>
-          {AGENTS.map((g) => (
-            <div key={g.id} className={`rounded-[24px] p-4 ${about === g.id ? 'bg-mango' : 'bg-[#EFE7FF]'}`}>
-              <p className="font-fat text-[27px] leading-none">{g.name}</p><p className="text-[16px] font-bold leading-tight">{g.long}</p>
-              <p className="mt-2 text-[18px] font-semibold leading-snug">{g.what}</p>
-            </div>
-          ))}
-        </div>
-        <h4 className={`font-fat mb-4 mt-7 ${compact ? 'text-[26px]' : 'text-[32px]'}`}>The roadmap</h4>
-        <ol className={`relative ${compact ? 'space-y-4 border-l-[6px] border-ink pl-6' : 'grid grid-cols-5 gap-4 border-t-[6px] border-ink pt-7'}`}>
+      <Cover open={!!agent} onClose={() => setAbout(null)} title={agent ? `${agent.name}, ${agent.role.toLowerCase()}` : ''} compact={compact}>
+        {agent && (
+          <div key={agent.id} className={compact ? '' : 'flex flex-1 items-center gap-10'}>
+            <div className={compact ? 'mb-4 flex items-center gap-4' : 'w-[240px] shrink-0 text-center'}><span className={compact ? '' : 'inline-block origin-bottom scale-[1.7] pb-2 pt-16'}><Bot kind={agent.id} busy compact={compact} /></span><p className="mt-3 text-[18px] font-bold leading-tight">{agent.name} stands for {agent.long}</p></div>
+            <dl className={`flex-1 ${compact ? 'space-y-4' : 'space-y-7'}`}>
+              {agent.rows.map(([k, v]) => <div key={k}><dt className={`font-fat leading-tight ${compact ? 'text-[23px]' : 'text-[32px]'}`}>{k}</dt><dd className={`font-semibold leading-snug ${compact ? 'text-[19px]' : 'text-[27px]'}`}>{v}</dd></div>)}
+            </dl>
+          </div>
+        )}
+        {agent && <div className="mt-6 flex flex-wrap gap-3">{AGENTS.filter((g) => g !== agent).map((g) => <Btn key={g.id} tone="paper" onClick={() => setAbout(g.id)}>Meet {g.name}</Btn>)}<Btn onClick={() => setAbout('roadmap')}>See the roadmap</Btn></div>}
+      </Cover>
+
+      <Cover open={about === 'roadmap'} onClose={() => setAbout(null)} title="The roadmap" compact={compact}>
+        <p className={`font-semibold leading-snug ${compact ? 'mb-6 text-[19px]' : 'mb-10 text-[26px]'}`}>I run this like a product. Every version fixed something the last one got wrong.</p>
+        <ol className={`relative ${compact ? '' : 'my-auto'} ${compact ? 'space-y-5 border-l-[6px] border-ink pl-6' : 'grid grid-cols-5 gap-5 border-t-[6px] border-ink pt-8'}`}>
           {ROADMAP.map(([v, t, d], i) => (
             <motion.li key={v} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.12 }} className="relative">
-              <span aria-hidden="true" className={`ink absolute size-[26px] rounded-full ${compact ? '-left-[40px] top-0' : '-top-[44px] left-0'} ${i === 3 ? 'bg-leaf' : i === 4 ? 'bg-paper' : 'bg-grape'}`} />
-              <p className="text-[17px] font-extrabold leading-none">{v}</p><p className="font-fat mt-1 text-[21px] leading-tight">{t}</p><p className="mt-1 text-[16px] font-semibold leading-snug">{d}</p>
+              <span aria-hidden="true" className={`ink absolute size-[30px] rounded-full ${compact ? '-left-[42px] top-0' : '-top-[50px] left-0'} ${i === 3 ? 'bg-leaf' : i === 4 ? 'bg-paper' : 'bg-grape'}`} />
+              <p className="text-[19px] font-extrabold leading-none">{v}</p><p className="font-fat mt-1.5 text-[25px] leading-tight">{t}</p><p className="mt-1.5 text-[19px] font-semibold leading-snug">{d}</p>
             </motion.li>
           ))}
         </ol>
-        <p className="mt-6 text-[17px] font-semibold">This one is private, because it holds my real inbox. The belt behind this page is a toy version of its six gates.</p>
+        <p className="mt-auto pt-8 text-[18px] font-semibold">The real one is private, because it holds my inbox. The belt on this island is a toy version of its six gates.</p>
       </Cover>
 
+      <div className={`flex gap-4 ${compact ? 'mt-6 flex-col items-stretch' : 'mt-6 items-center'}`}>
+        <p className={`font-extrabold leading-tight ${compact ? 'text-[20px]' : 'text-[22px]'}`}>Your turn. Send one down the belt:</p>
+        <Tap show={!job}><Btn tone="coral" onClick={() => send(true)} disabled={!!busy} className={`text-[20px] ${compact ? 'w-full' : ''}`}>Unleash AI Hallucination!</Btn></Tap>
+        <Btn tone="leaf" onClick={() => send(false)} disabled={!!busy} className="text-[20px]">Send an honest task</Btn>
+      </div>
+
       {/* conveyor */}
-      <div className={`relative ${compact ? 'mt-4 h-[200px]' : '-mt-1 h-[206px]'}`}>
+      <div className={`relative ${compact ? 'mt-2 h-[190px]' : 'mt-1 h-[190px]'}`}>
         <div className="absolute inset-x-0 bottom-[34px] h-[34px] rounded-full border-4 border-ink" style={{ backgroundColor: '#5C5470', backgroundImage: 'repeating-linear-gradient(105deg, #5C5470 0 24px, #7A718F 24px 48px)', backgroundSize: '48px 100%', animation: busy ? 'belt .5s linear infinite' : 'none' }} />
         {GATES.map((g, i) => {
           const lit = step > i || (step === i && !job?.bad) || step === 6 || (job?.bad && step === i && i < 2)
@@ -134,13 +148,9 @@ export default function Gatekeeper({ compact, onWin }) {
         </AnimatePresence>
       </div>
 
-      <div className={`mt-5 flex gap-5 ${compact ? 'flex-col' : 'items-center'}`}>
-        <div className="flex shrink-0 flex-col gap-3">
-          <Btn tone="coral" onClick={() => send(true)} disabled={!!busy} className="glow text-[21px]">Unleash AI Hallucination!</Btn>
-          <Btn tone="paper" onClick={() => send(false)} disabled={!!busy}>Send an honest task</Btn>
-        </div>
-        <div aria-live="polite" className={`ink flex-1 rounded-[24px] bg-paper px-5 py-3 ${compact ? 'min-h-[140px]' : 'min-h-[116px]'}`}>
-          {!job && <p className="text-[20px] font-semibold leading-snug">The belt is empty. One button sends a lie down it, the other sends real work. See which one gets out.</p>}
+      <div className={`mt-4 flex gap-5 ${compact ? 'flex-col' : 'items-center'}`}>
+        <div aria-live="polite" className={`ink flex-1 rounded-[24px] bg-paper px-5 py-3 ${compact ? 'min-h-[140px]' : 'min-h-[92px]'}`}>
+          {!job && <p className="text-[20px] font-semibold leading-snug">The belt is empty. The red button sends a made-up email, the green one sends real work. Six checks decide which gets out.</p>}
           {job && <>
             <p className="text-[20px] font-bold leading-snug">“{job.say}”</p>
             <p className="mt-1 text-[18px] font-semibold">

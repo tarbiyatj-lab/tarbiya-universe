@@ -31,25 +31,34 @@ export default function Dock({ here, visited, spotlight, onGo }) {
   )
 }
 
-// Walk the projects in order without going back to the map.
-export function TourNav({ at, onGo, onGoals, onFinish }) {
+// Walk the projects in order. Big tabs on the screen edges; on phones a bar above the dock, so they never cover the text.
+export function TourNav({ at, compact, onGo, onFinish }) {
   const i = TOUR.indexOf(at) // -1 at the hub
   const prev = i < 0 ? null : i === 0 ? 'hub' : TOUR[i - 1]
   const next = TOUR[i + 1]
-  const b = 'ink pointer-events-auto flex min-h-[48px] items-center gap-2 rounded-[18px] px-2.5 text-left shadow-[0_5px_0_#26143f] transition-transform hover:-translate-y-0.5 active:translate-y-1 md:px-3.5'
-  const arrow = (d) => <svg viewBox="0 0 20 20" className="size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-  return (
-    <nav aria-label="Project tour" className={`pointer-events-none fixed inset-x-0 ${i < 0 ? 'max-[1259px]:hidden' : ''} bottom-[90px] z-10 flex justify-center gap-2 md:max-[1259px]:bottom-[122px] min-[1260px]:bottom-[30px] min-[1260px]:justify-between min-[1260px]:px-[calc(50%-426px)]`}>
-      {prev ? (
-        <button type="button" onClick={() => onGo(prev)} aria-label={`Previous: ${byId[prev].name}`} className={`${b} bg-paper min-[1260px]:w-[150px]`}>
-          {arrow('M12 4L6 10l6 6')}
-          <span className="hidden leading-tight min-[1260px]:block"><span className="block text-[14px] font-semibold">Previous</span><span className="block text-[17px] font-extrabold">{byId[prev].name}</span></span>
+  const nextLabel = next ? `Next: ${byId[next].name}, ${GOALS[next].what}` : 'Finish: about me'
+  const goNext = () => (next ? onGo(next) : onFinish())
+  const arrow = (d, size) => <svg viewBox="0 0 20 20" className={`shrink-0 ${size}`} fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+  const L = 'M12 4L6 10l6 6', R = 'M8 4l6 6-6 6'
+  if (compact) {
+    if (i < 0) return null
+    const b = 'ink pointer-events-auto flex min-h-[50px] items-center gap-2 rounded-[18px] px-2.5 text-left shadow-[0_5px_0_#26143f] active:translate-y-1'
+    return (
+      <nav aria-label="Project tour" className="pointer-events-none fixed inset-x-0 bottom-[90px] z-10 flex justify-center gap-2 md:bottom-[122px]">
+        <button type="button" onClick={() => onGo(prev)} aria-label={`Previous: ${byId[prev].name}`} className={`${b} bg-paper`}>{arrow(L, 'size-[20px]')}</button>
+        <button type="button" onClick={goNext} aria-label={nextLabel} className={`${b} bg-mango`}>
+          <span className="leading-tight"><span className="block text-[14px] font-semibold">{next ? 'Next project' : 'Finish'}</span><span className="block whitespace-nowrap text-[17px] font-extrabold">{next ? byId[next].name : 'About me'}</span></span>{arrow(R, 'size-[20px]')}
         </button>
-      ) : <span />}
-      {i >= 0 && <button type="button" onClick={onGoals} aria-label={`Project ${i + 1} of ${TOUR.length}. See all goals`} className={`${b} bg-paper text-[16px] font-extrabold tabular-nums max-md:hidden min-[1260px]:hidden`}>{i + 1}/{TOUR.length}</button>}
-      <button type="button" onClick={() => (next ? onGo(next) : onFinish())} aria-label={next ? `Next: ${byId[next].name}, ${GOALS[next].goal}` : 'Finish: about me'} className={`${b} justify-between bg-mango min-[1260px]:w-[150px]`}>
-        <span className="leading-tight"><span className="block text-[14px] font-semibold">{next ? (i < 0 ? 'Start here' : 'Next') : 'Finish'}</span><span className="block whitespace-nowrap text-[16px] font-extrabold md:text-[17px]">{next ? byId[next].name : 'About me'}</span></span>
-        {arrow('M8 4l6 6-6 6')}
+      </nav>
+    )
+  }
+  const tab = 'ink fixed top-[42%] z-10 flex min-h-[104px] -translate-y-1/2 flex-col items-center justify-center gap-1 py-3 text-center shadow-[0_6px_0_#26143f] transition-[width,filter] hover:brightness-105 active:brightness-95 w-[58px] min-[1140px]:w-[122px] px-1.5'
+  const words = (top, name, what) => <span className="hidden leading-tight min-[1140px]:block"><span className="block text-[15px] font-semibold">{top}</span><span className="block text-[19px] font-extrabold">{name}</span>{what && <span className="mt-0.5 block text-[14px] font-semibold leading-[1.15]">{what}</span>}</span>
+  return (
+    <nav aria-label="Project tour">
+      {prev && <button type="button" onClick={() => onGo(prev)} aria-label={`Previous: ${byId[prev].name}`} className={`${tab} -left-1 rounded-r-[26px] bg-paper`}>{arrow(L, 'size-[34px]')}{words('Previous', i === 0 ? 'Start' : byId[prev].name)}</button>}
+      <button type="button" onClick={goNext} aria-label={nextLabel} className={`${tab} -right-1 rounded-l-[26px] bg-mango`}>
+        {arrow(R, 'size-[34px]')}{next ? words(i < 0 ? 'Start here' : 'Next', i < 0 ? 'Project 1' : byId[next].name, GOALS[next].what) : words('Finish', 'About me')}
       </button>
     </nav>
   )

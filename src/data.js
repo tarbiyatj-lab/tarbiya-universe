@@ -17,13 +17,13 @@ export const ISLANDS = [
   { id: 'azaadi', name: 'Azaadi', color: '#FFA9BD', edge: '#DE6F8B', wide: [-1480, -560], tall: [-620, -800], seed: 11,
     hello: 'Pick something scary and hit the mic. Azaadi does the translating.' },
   { id: 'proddaily', name: 'ProdDaily', color: '#FFC53D', edge: '#D9901A', wide: [0, -1130], tall: [0, -1440], seed: 23,
-    hello: "That screen is the real app, not a screenshot. Switch it on and drive." },
+    hello: "That screen is the real app, not a screenshot. Click it and drive." },
   { id: 'gatekeeper', name: 'Gatekeeper', color: '#C3ABFA', edge: '#8A69D6', wide: [1480, -560], tall: [620, -650], seed: 31,
-    hello: 'Meet Viv, Tara and Thea. Press the red button and watch them work.' },
+    hello: 'Meet Viv, Tara and Thea. Click one, or press the red button.' },
   { id: 'payrail', name: 'PayRail', color: '#A6DD5C', edge: '#6BA52C', wide: [1480, 590], tall: [620, 800], seed: 47,
-    hello: 'Nineteen vendors walk into a spreadsheet. Drag the slider.' },
+    hello: 'Nineteen partners want in. Press the button and watch fifteen drop.' },
   { id: 'splitlane', name: 'Split-Lane', color: '#FF9A76', edge: '#D7623C', wide: [0, 1150], tall: [0, 1260], seed: 59,
-    hello: 'Looks like an AI problem, right? Pop the hood.' },
+    hello: 'Four small games here. Start with the slow AI.' },
   { id: 'sahaay', name: 'Sahaay', color: '#93D2FF', edge: '#4E97CF', wide: [-1480, 590], tall: [-620, 800], seed: 71,
     hello: 'Drag across the clinics to switch them on. My contact details are on the pier.' },
 ]
@@ -33,12 +33,12 @@ export const TOUR = ['azaadi', 'proddaily', 'gatekeeper', 'payrail', 'splitlane'
 
 // Every project had a different job to do. goal = short label, how = what AI did, worth = what it gave.
 export const GOALS = {
-  azaadi: { goal: 'Access to investing', how: 'AI helped me turn fintech know-how into a working voice app.', worth: 'Anyone can just ask.' },
-  proddaily: { goal: 'Learning', how: 'AI takes one product apart for me every day.', worth: 'I keep up, and my product prep gets done.' },
-  gatekeeper: { goal: 'Productivity', how: 'Three AI agents plan, draft and check my work.', worth: 'My day fits into two short reviews.' },
-  payrail: { goal: 'Better decisions', how: 'An LLM scores every payment partner the same way.', worth: 'We knew which 4 of 19 to call.' },
-  splitlane: { goal: 'Customer experience', how: 'A bank’s AI assistant was slow, so I found out why.', worth: 'Customers got answers 25% faster.' },
-  sahaay: { goal: 'Finding the need', how: 'No AI in this one. I talked to 40 people first.', worth: 'A business model built on real needs.' },
+  azaadi: { what: 'my voice app for money', goal: 'Access to investing', how: 'AI helped me turn fintech know-how into a working voice app.', worth: 'Anyone can just ask.' },
+  proddaily: { what: 'my daily product teardown', goal: 'Learning', how: 'AI takes one product apart for me every day.', worth: 'I keep up, and my product prep gets done.' },
+  gatekeeper: { what: 'my AI chief of staff', goal: 'Productivity', how: 'Three AI agents plan, draft and check my work.', worth: 'My day fits into two short reviews.' },
+  payrail: { what: 'how I picked 4 of 19', goal: 'Better decisions', how: 'An LLM scores every payment partner the same way.', worth: 'We knew which 4 of 19 to call.' },
+  splitlane: { what: 'how I fixed a slow bank AI', goal: 'Customer experience', how: 'A bank’s AI assistant was slow, so I found out why.', worth: 'Customers got answers 25% faster.' },
+  sahaay: { what: 'what 40 interviews taught me', goal: 'Finding the need', how: 'No AI in this one. I talked to 40 people first.', worth: 'A business model built on real needs.' },
 }
 export const ROUTES = [
   ['hub', 'azaadi'], ['hub', 'proddaily'], ['hub', 'gatekeeper'], ['hub', 'payrail'], ['hub', 'splitlane'], ['hub', 'sahaay'],
@@ -124,9 +124,12 @@ export const WHY = {
 }
 
 export const AGENTS = [
-  { id: 'plan', name: 'Viv', role: 'Chief of staff', long: 'Venture, Intelligence & Vision', what: 'Plans my day, prepares the work and brings me one table to approve.' },
-  { id: 'comms', name: 'Tara', role: 'Study and comms', long: 'Task, Academic & Response Assistant', what: 'Works in parallel on coursework, PM Club and urgent replies. Shares memory with Viv, never touches Viv’s open work.' },
-  { id: 'qa', name: 'Thea', role: 'Read-only auditor', long: 'Truth, Health & Evaluation Auditor', what: 'Scores the other two. Can suggest three changes at most, and can’t edit a thing.' },
+  { id: 'plan', name: 'Viv', role: 'Chief of staff', long: 'Venture, Intelligence & Vision',
+    rows: [['The job', 'Plan my day and prepare the work.'], ['What I get', 'One table, with everything ready for a yes or a no.'], ['Not allowed to', 'Send anything without my approval.']] },
+  { id: 'comms', name: 'Tara', role: 'Study and comms', long: 'Task, Academic & Response Assistant',
+    rows: [['The job', 'Coursework, PM Club and urgent replies, while Viv gets on with the rest.'], ['What I get', 'Drafts that already know what Viv knows, because they share a memory.'], ['Not allowed to', 'Touch anything Viv has open.']] },
+  { id: 'qa', name: 'Thea', role: 'Read-only auditor', long: 'Truth, Health & Evaluation Auditor',
+    rows: [['The job', 'Score the other two.'], ['What I get', 'A score, and three suggested changes at most.'], ['Not allowed to', 'Edit a single thing.']] },
 ]
 export const ROADMAP = [
   ['v1', 'One long playbook', 'The agents had to remember every rule.'],
