@@ -155,7 +155,7 @@ export const ANSWERS = [
   { id: 'goals', start: true, match: /\bgoals?\b|\buse ai|\busing ai|\bused ai|\bvalue\b/,
     text: "Every project had a different job. Azaadi opens up investing, ProdDaily keeps me learning, Gatekeeper gives me my day back, PayRail makes a decision easier, and Split-Lane fixes what customers feel. Sahaay started with listening." },
   { id: 'games', match: /\bgames?\b|\bgaming|\bplay|\bfun\b|\bhobb|\bwrit|\bpoet|\boutside/,
-    text: "I built Health in Hand, a fitness app that worked like a game, and it won best final year project at university. You're standing inside what happens when you mix that with a payments engineer." },
+    text: "I built Health in Hand, a fitness app that worked like a game, and it won best final year project at university. I'm also a published poet and short story writer. You're standing inside what happens when you mix those with a payments engineer." },
   { id: 'travel', go: 'payrail', also: 'splitlane', match: /\btravel|\bhotel|\bagoda|\bbooking|\btrip/,
     text: "I haven't worked in travel yet, so here's what carries over: choosing partners with data, and fixing the thing customers feel at peak hours. Partners first, then customer experience." },
   { id: 'lag', go: 'splitlane', match: /\blag|\bslow|\blatenc|\bspeed|\bkate|\bkbc|\bbank|\bdatabase|\bsql\b|\bperform|\bqueue|\barchitect/,
