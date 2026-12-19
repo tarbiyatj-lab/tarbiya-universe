@@ -15,7 +15,7 @@ function Sheet({ onClose, label, children }) {
 }
 
 const Cv = () => __CV_READY__
-  ? <a href={LINKS.cv} download className="chunky bg-mango text-[18px]">Download CV<Icon name="down" /></a>
+  ? <a href={LINKS.cv} download="Tarbiya_Jamil_CV.pdf" className="chunky bg-mango text-[18px]">Download CV<Icon name="down" /></a>
   : <LinkBtn href={LINKS.cvRequest} className="text-[18px]">Request CV</LinkBtn>
 
 export function Summary({ onClose }) {

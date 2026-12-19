@@ -8,7 +8,7 @@ export const LINKS = {
   github: 'https://github.com/tarbiyatj-lab',
   email: 'mailto:tarbiya.jamil@hec.edu',
   cv: '/Tarbiya_Jamil_Technical_PM_CV.pdf',
-  cvRequest: 'mailto:tarbiya.jamil@hec.edu?subject=Could%20you%20send%20me%20your%20Technical%20PM%20CV%3F',
+  cvRequest: 'mailto:tarbiya.jamil@hec.edu?subject=Could%20you%20send%20me%20your%20CV%3F',
 }
 
 // wide = desktop map position, tall = phone map position (world units, hub is 0,0)
@@ -50,10 +50,10 @@ const path = window.location.pathname
 export const MODE = path.startsWith('/travel') ? 'travel' : path.startsWith('/games') ? 'games' : 'home'
 const ALL = {
   home: {
-    greeting: "Hi, I'm Tarbiya. Well, the cartoon one. I spent 10+ years engineering bank and payment software, and now I'm moving into product. Four things on this map are broken. Help me fix them?",
+    greeting: "Hi, I'm Tarbiya. Well, the cartoon one. I spent 10+ years engineering bank and payment software, and now I'm moving into product. Here are six things I've worked on. Each one has something to play with, so go ahead and press things.",
     place: 'Available now, open to relocating',
-    quest: ['azaadi', 'gatekeeper', 'payrail', 'splitlane'], questName: 'Fix 4 broken products', stamp: 'fixed',
-    done: 'Four products fixed. You have good hands.',
+    quest: ['azaadi', 'gatekeeper', 'payrail', 'splitlane'], questName: 'Play 4 projects', short: 'Play 4', stamp: 'played',
+    done: 'You played all four. Thanks for pressing things.',
   },
   travel: {
     greeting: "Hi, I'm Tarbiya, your cartoon guide. I spent 10+ years engineering payments and banking, and now I'm moving into product. Four stops today: a voice app, AI ops, partners and customer experience. Passport ready?",
